@@ -50,7 +50,7 @@ export const CV_FILE: string | null = null;
 /** Retrat real de l'Oriol (public/assets/fotografies/). null = composició sense foto. */
 export const PORTRAIT: string | null = null;
 
-export const SITE_URL = 'https://arnauruizr-jpg.github.io/oriol-portfolio/';
+export const SITE_URL = 'https://arnauruizr-jpg.github.io/OriolRuizPortfolio/';
 
 /**
  * Punts del jardí (aficions i interessos). Només es mostren els que hi hagi aquí,

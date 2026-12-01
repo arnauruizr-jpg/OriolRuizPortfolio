@@ -4,7 +4,7 @@ Portafolis personal i professional d'**Oriol Ruiz**, tècnic d'Integració Socia
 
 La web és una masia catalana il·lustrada que fa de sistema de navegació: l'exterior, el rebedor i tres estances (l'habitació, el despatx i el jardí), més una vista professional ràpida i imprimible. Està en **català** (predeterminat) i **castellà**.
 
-URL prevista: <https://arnauruizr-jpg.github.io/oriol-portfolio/>
+URL prevista: <https://arnauruizr-jpg.github.io/OriolRuizPortfolio/>
 
 ## Tecnologies
 
@@ -21,7 +21,7 @@ No hi ha analítica, galetes de seguiment ni serveis de pagament.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/oriol-portfolio/
+npm run dev        # http://localhost:5173/OriolRuizPortfolio/
 npm run build      # genera dist/ (una carpeta index.html per ruta i idioma)
 npm run preview    # serveix dist/
 ```
@@ -76,7 +76,7 @@ L'idioma predeterminat és `DEFAULT_LANG` a `types.ts`. Les rutes de cada idioma
 Cada `push` a `main` executa `.github/workflows/deploy.yml`, que compila i publica `dist/`.
 Configuració única: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 
-La ruta base és `/oriol-portfolio/` (`vite.config.ts`). Les URL absolutes per a SEO són a `SITE_URL` (`src/content/shared.ts`).
+La ruta base és `/OriolRuizPortfolio/` (`vite.config.ts`). Les URL absolutes per a SEO són a `SITE_URL` (`src/content/shared.ts`).
 
 ### Domini propi (futur)
 1. Configurar el domini a *Settings → Pages → Custom domain* i afegir `public/CNAME`.
