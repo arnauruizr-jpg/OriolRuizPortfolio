@@ -5,10 +5,8 @@ import { arrival } from '../navigation/arrival';
 import { href } from '../utils/routes';
 import { useParallax } from '../hooks/useParallax';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
-import { BASE } from '../utils/routes';
+import { DoorInterior, ForegroundLayer, HillsLayer, HouseLayer, SkyLayer } from '../art/ExteriorArt';
 import './exterior.css';
-
-const img = (n: string) => `${BASE}assets/exterior/${n}.webp`;
 
 export default function Exterior() {
   const { t, lang, navigate } = useRouter();
@@ -76,10 +74,10 @@ export default function Exterior() {
       <h1 className="visually-hidden">Oriol Ruiz — {t.exterior.discipline}</h1>
       <div className="stage" ref={stageRef}>
         <div className="stage__frame" ref={frameRef}>
-          <div className="layer" data-depth="0.15"><img src={img('sky')} alt="" decoding="async" fetchPriority="high" /></div>
-          <div className="layer" data-depth="0.35"><img src={img('hills')} alt="" decoding="async" /></div>
+          <div className="layer" data-depth="0.15"><SkyLayer /></div>
+          <div className="layer" data-depth="0.35"><HillsLayer /></div>
           <div className="layer layer--house" data-depth="0.7">
-            <img src={img('house')} alt="" decoding="async" fetchPriority="high" />
+            <HouseLayer />
             <button
               type="button"
               className="door"
@@ -87,13 +85,13 @@ export default function Exterior() {
               aria-label={`${t.exterior.enter}: ${t.ui.houseName}`}
               disabled={entering}
             >
-              <span className="door__interior"><img src={img('door-interior')} alt="" /></span>
+              <span className="door__interior"><DoorInterior /></span>
               <span className="door__light" />
-              <span className="door-leaf door-leaf--l"><img src={img('door-l')} alt="" /></span>
-              <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
+              <span className="door-leaf door-leaf--l"><span className="door-leaf__ring" /></span>
+              <span className="door-leaf door-leaf--r" />
             </button>
           </div>
-          <div className="layer layer--fg" data-depth="1.3"><img src={img('foreground')} alt="" decoding="async" /></div>
+          <div className="layer layer--fg" data-depth="1.3"><ForegroundLayer /></div>
         </div>
         <div className="threshold-glow" aria-hidden="true" />
 

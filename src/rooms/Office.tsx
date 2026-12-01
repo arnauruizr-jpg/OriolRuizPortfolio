@@ -4,13 +4,14 @@ import type { ExperienceId } from '../content';
 import { useRouter } from '../navigation/router';
 import RoomHero from '../components/RoomHero';
 import Link from '../components/Link';
-import { BASE } from '../utils/routes';
+import { OfficeArt } from '../art/OfficeArt';
 import Folders from '../experiences/Folders';
 import Timeline from '../experiences/Timeline';
 import CompetencyMap from '../experiences/CompetencyMap';
 import Dossier from '../experiences/Dossier';
 import { useReveal } from '../hooks/useReveal';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
+import { BASE } from '../utils/routes';
 import './office.css';
 import '../experiences/dossier.css';
 
@@ -27,7 +28,7 @@ export default function Office() {
 
   return (
     <div className="office">
-      <RoomHero art={<img src={`${BASE}assets/rooms/office.webp`} alt="" decoding="async" fetchPriority="high" />} eyebrow={t.rooms.despatx.subtitle} title={t.rooms.despatx.name} hint={t.ui.filesHint}>
+      <RoomHero art={<OfficeArt />} eyebrow={t.rooms.despatx.subtitle} title={t.rooms.despatx.name} hint={t.ui.filesHint}>
         <Folders onOpen={open} />
       </RoomHero>
       <div className="folders-mobile"><Folders onOpen={open} variant="list" /></div>
