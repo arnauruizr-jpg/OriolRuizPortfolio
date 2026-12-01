@@ -38,7 +38,6 @@ export default function Exterior() {
       .to(q('.door-leaf--r'), { rotateY: -104, duration: 1.5, ease: 'power2.inOut' }, 0.06)
       .to(q('.door__light'), { opacity: 1, duration: 1.2 }, 0.2)
       .to(frame, { scale: 7.5, duration: 2.1, ease: 'power3.in' }, 0.25)
-      .to(q('.layer--fg'), { scale: 1.6, opacity: 0, duration: 1.3, ease: 'power2.in' }, 0.25)
       .to(q('.exterior-copy'), { opacity: 0, y: -20, duration: 0.5 }, 0)
       .to(stageRef.current!.querySelector('.threshold-glow'), { opacity: 1, duration: 0.5 }, 1.95);
   };
@@ -76,10 +75,8 @@ export default function Exterior() {
       <h1 className="visually-hidden">Oriol Ruiz — {t.exterior.discipline}</h1>
       <div className="stage" ref={stageRef}>
         <div className="stage__frame" ref={frameRef}>
-          <div className="layer" data-depth="0.15"><img src={img('sky')} alt="" decoding="async" fetchPriority="high" /></div>
-          <div className="layer" data-depth="0.35"><img src={img('hills')} alt="" decoding="async" /></div>
-          <div className="layer layer--house" data-depth="0.7">
-            <img src={img('house')} alt="" decoding="async" fetchPriority="high" />
+          <div className="layer layer--house" data-depth="0.5">
+            <img src={img('photo')} alt="" decoding="async" fetchPriority="high" />
             <button
               type="button"
               className="door"
@@ -93,7 +90,6 @@ export default function Exterior() {
               <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
             </button>
           </div>
-          <div className="layer layer--fg" data-depth="1.3"><img src={img('foreground')} alt="" decoding="async" /></div>
         </div>
         <div className="threshold-glow" aria-hidden="true" />
 
