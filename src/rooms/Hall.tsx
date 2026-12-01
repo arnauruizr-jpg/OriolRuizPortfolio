@@ -18,10 +18,10 @@ function box(door: Door) {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const poly = pts.map(([x, y]) => `${(((x - x0) / (x1 - x0)) * 100).toFixed(2)}% ${(((y - y0) / (y1 - y0)) * 100).toFixed(2)}%`).join(', ');
   return {
-    style: { left: `${x0 / 16}%`, top: `${(door === 'despatx' ? 262 : y0 + 40) / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
+    style: { left: `${x0 / 16}%`, top: `${(y0 - 6) / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
     cx: ((x0 + x1) / 2 / 1600) * 100,
     cy: ((y0 + y1) / 2 / 1000) * 100,
-    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(door === 'despatx' ? 262 : y0 + 40) / 10}%` },
+    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(y0 - 6) / 10}%` },
   };
 }
 
