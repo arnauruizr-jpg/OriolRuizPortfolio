@@ -1,6 +1,6 @@
 .exterior .stage { background: #e9e0c8; touch-action: pan-x pan-y; }
 .exterior .stage { background: linear-gradient(#5f96d8, #82aee0); }
-.exterior .stage__frame { top: 63%; transform-origin: 50% 67.4%; will-change: transform; }
+.exterior .stage__frame { top: 63%; transform-origin: 59.7% 71.2%; will-change: transform; }
 @media (max-aspect-ratio: 1/1) { .exterior .stage__frame { top: 54%; } }
 .exterior .layer { will-change: translate; }
 
@@ -15,9 +15,9 @@
 
 /* Porta: coordenades relatives a la il·lustració 1600×1000 */
 .door {
-  position: absolute; left: 43.625%; top: 53.1%; width: 12.81%; height: 28.7%;
+  position: absolute; left: 54.65%; top: 60.15%; width: 10.16%; height: 22.1%;
   padding: 0; border: 0; background: #1f1913; cursor: pointer;
-  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
   overflow: hidden; perspective: 900px;
 }
 .door:disabled { cursor: default; }
@@ -93,3 +93,12 @@
   .exterior-name { text-shadow: none; }
   .exterior-discipline, .exterior-tagline { text-shadow: none; }
 }
+
+/* Amb la façana pintada, el text va a l'esquerra (sobre l'olivera) i deixa lliures la casa i la porta */
+@media (min-aspect-ratio: 1/1) {
+  .exterior-copy--top { left: clamp(1.25rem, 4vw, 4rem); transform: none; text-align: left; max-width: min(34rem, 40vw); width: auto; padding: 1rem 1.6rem 1.2rem; }
+  .exterior-name { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.6rem); letter-spacing: 0.16em; padding-left: 0; }
+  .exterior-copy--bottom { left: clamp(1.25rem, 4vw, 4rem); right: auto; bottom: clamp(5.5rem, 12vh, 8rem); padding: 0; }
+  .exterior-actions { justify-content: flex-start; }
+}
+@media (max-aspect-ratio: 1/1) { .exterior .stage__frame { left: calc(50% - 0.097 * max(100vw, 160svh)); } }
