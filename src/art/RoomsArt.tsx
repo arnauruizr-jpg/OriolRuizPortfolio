@@ -236,15 +236,15 @@ export function BedroomArt() {
         <rect x="290" y="601" width="110" height="7" fill="#efe4cc" /><rect x="360" y="568" width="14" height="33" fill="#f4ecd8" /><ellipse cx="367" cy="558" rx="4" ry="9" fill="#ffe29a" />
         <ellipse cx="367" cy="560" rx="40" ry="40" fill="url(#g-glow)" opacity="0.7" />
         {/* round mirror above */}
-        <circle cx="300" cy="408" r="82" fill="#c9a24e" /><circle cx="300" cy="408" r="82" fill="url(#g-wood-shade)" opacity="0.4" />
-        <circle cx="300" cy="408" r="70" fill="#a9bbbd" /><circle cx="300" cy="408" r="70" fill="#4b5f64" opacity="0.4" />
-        <path d="M250 370 q40 -36 82 -8 q-48 -10 -82 8z" fill="#fff" opacity="0.28" /><path d="M260 450 q50 20 80 -26" fill="none" stroke="#fff" strokeWidth="6" opacity="0.1" />
-        <circle cx="300" cy="408" r="82" fill="none" stroke="#7a5d22" strokeWidth="2" />
+        <circle cx="300" cy="458" r="74" fill="#c9a24e" /><circle cx="300" cy="458" r="74" fill="url(#g-wood-shade)" opacity="0.4" />
+        <circle cx="300" cy="458" r="62" fill="#a9bbbd" /><circle cx="300" cy="458" r="62" fill="#4b5f64" opacity="0.4" />
+        <path d="M256 424 q40 -36 70 -8 q-42 -10 -70 8z" fill="#fff" opacity="0.28" /><path d="M262 490 q44 20 70 -26" fill="none" stroke="#fff" strokeWidth="6" opacity="0.1" />
+        <circle cx="300" cy="458" r="74" fill="none" stroke="#7a5d22" strokeWidth="2" />
       </g>
 
       {/* framed pictures + hanging linen garland */}
       <g>
-        {[[470, 250, 100, 76], [590, 232, 52, 66]].map(([x, y, w, h], i) => (
+        {[[520, 250, 100, 76], [640, 226, 52, 66]].map(([x, y, w, h], i) => (
           <g key={i}>
             <rect x={x + 4} y={y + 8} width={w} height={h} fill="#150e08" opacity="0.35" filter="url(#f-blur4)" />
             <rect x={x} y={y} width={w} height={h} fill="#6d4a2c" stroke="#b58c4f" strokeWidth="2" /><rect x={x + 6} y={y + 6} width={w - 12} height={h - 12} fill="#efe6d1" />
