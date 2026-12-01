@@ -86,3 +86,10 @@
 @media (max-aspect-ratio: 1/1) {
   .exterior-copy--top { background: linear-gradient(rgba(247, 242, 232, 0.94) 70%, rgba(247, 242, 232, 0)); padding-bottom: 1.6rem; top: var(--header-h); padding-top: 0.5rem; }
 }
+
+/* Llegibilitat: el títol de la façana va sobre una placa clara */
+@media (min-aspect-ratio: 1/1) {
+  .exterior-copy--top { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 92vw; background: rgba(250, 245, 234, 0.9); backdrop-filter: blur(6px); border-radius: 16px; padding: 0.9rem 2rem 1.1rem; box-shadow: 0 12px 40px rgba(40, 28, 14, 0.25); }
+  .exterior-name { text-shadow: none; }
+  .exterior-discipline, .exterior-tagline { text-shadow: none; }
+}
