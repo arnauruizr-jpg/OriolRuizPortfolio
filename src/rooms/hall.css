@@ -65,5 +65,8 @@
 .lamp-glow { animation: lamp 5s ease-in-out infinite alternate; }
 @keyframes lamp { from { opacity: 0.55; } to { opacity: 0.8; } }
 @media (prefers-reduced-motion: reduce) { .lamp-glow { animation: none; } }
-.hall-label { opacity: 0.8; }
-.hall-label__name { font-size: 1.3rem; }
+.hall-label { background: transparent; box-shadow: none; border-top-color: transparent; opacity: 1; padding: 0.3rem 0.8rem; }
+.hall-label__name { font-size: 1.35rem; color: var(--charcoal); text-shadow: 0 1px 10px rgba(244, 239, 229, 0.95), 0 0 2px rgba(244, 239, 229, 0.9); }
+.hall-label__sub { text-shadow: 0 0 8px rgba(244, 239, 229, 1); }
+.hall-label[data-on='true'] { background: rgba(244, 239, 229, 0.96); box-shadow: 0 14px 30px rgba(30, 22, 14, 0.25); border-top-color: var(--terracotta); padding: 0.65rem 1rem 0.75rem; }
+.hall-label[data-on='true'] .hall-label__name { text-shadow: none; }

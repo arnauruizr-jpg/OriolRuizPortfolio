@@ -24,7 +24,7 @@
 }
 .folder__title { font-family: var(--serif); font-size: clamp(0.85rem, 1.25vw, 1.35rem); line-height: 1.05; font-weight: 600; }
 .folder__role { font-size: clamp(0.55rem, 0.72vw, 0.78rem); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; }
-.folder__org { font-size: clamp(0.55rem, 0.7vw, 0.76rem); opacity: 0.8; line-height: 1.2; }
+.folder__org { font-size: clamp(0.55rem, 0.7vw, 0.76rem); line-height: 1.2; }
 .folder__badge {
   position: absolute; top: 8%; right: 8%; font-size: clamp(0.5rem, 0.65vw, 0.7rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   border: 1px solid currentColor; padding: 0.15em 0.45em;
@@ -74,7 +74,7 @@
 .timeline__axis { display: grid; grid-template-columns: var(--label) 1fr; gap: 1.5rem; margin-bottom: 0.4rem; }
 .timeline__years { position: relative; height: 1.6rem; }
 .timeline__year { position: absolute; top: 0; transform: translateX(-2px); font-size: 0.78rem; font-weight: 600; color: var(--charcoal-soft); letter-spacing: 0.04em; }
-.timeline__year.is-stage { color: var(--terracotta); }
+.timeline__year.is-stage { color: var(--terracotta-text); }
 .timeline__rows { list-style: none; margin: 0; padding: 0; }
 .timeline__row { display: grid; grid-template-columns: var(--label) 1fr; gap: 1.5rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid rgba(48, 45, 39, 0.15); }
 .timeline__label { display: grid; gap: 0.1rem; }
@@ -94,7 +94,7 @@
   .timeline__axis-spacer { display: none; }
   .timeline__row { grid-template-columns: 1fr; gap: 0.6rem; }
   .timeline__year { font-size: 0.68rem; }
-  .timeline__year:not(.is-stage) { opacity: 0.55; }
+  .timeline__year:not(.is-stage) { font-weight: 500; }
 }
 
 /* ---------- Mapa de competències ---------- */

@@ -48,6 +48,7 @@ const es: SiteContent = {
     place: 'Lugar',
     organization: 'Organización',
     programme: 'Programa',
+    workplace: 'Lugar de trabajo',
     context: 'Contexto',
     significance: 'Lo que significó en mi recorrido',
     shelf: 'Mi formación',
@@ -240,7 +241,7 @@ const es: SiteContent = {
       narrativeTitle: 'La consolidación de mi vocación',
       role: 'Técnico de Integración Social',
       organization: 'Fundació Pere Tarrés',
-      programme: 'La Masia · FC Barcelona',
+      workplace: 'La Masia · FC Barcelona',
       place: 'Sant Joan Despí',
       stage: 'La consolidación profesional',
       context: [

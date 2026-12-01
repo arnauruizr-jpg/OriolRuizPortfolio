@@ -11,7 +11,7 @@
 .profile__role { font-size: 1.45rem; font-weight: 600; }
 .profile__role a { text-decoration: none; }
 .profile__role a:hover { text-decoration: underline; }
-.is-current .profile__role { color: var(--terracotta); }
+.is-current .profile__role { color: var(--terracotta-text); }
 .profile__org { margin: 0.2rem 0 0.5rem; font-weight: 600; font-size: 0.95rem; }
 .profile__points { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--charcoal-soft); }
 .profile__edu, .profile__contact { margin: 0; padding-left: 1.1rem; }

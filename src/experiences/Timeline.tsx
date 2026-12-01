@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { EXPERIENCES } from '../content';
 import { useRouter } from '../navigation/router';
 import Link from '../components/Link';
@@ -11,7 +12,9 @@ const START = 2017;
  */
 export default function Timeline() {
   const { t, lang } = useRouter();
-  const now = nowYM();
+  // Mes actual recalculat al navegador (l'HTML estàtic pot ser d'una compilació anterior)
+  const [now, setNow] = useState(nowYM);
+  useEffect(() => setNow(nowYM()), []);
   const total = monthIndex(now, START) + 1;
   const endYear = Number(now.slice(0, 4));
   const years = Array.from({ length: endYear - START + 1 }, (_, i) => START + i);

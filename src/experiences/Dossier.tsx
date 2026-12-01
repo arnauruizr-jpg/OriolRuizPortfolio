@@ -63,7 +63,7 @@ function Nexes({ x, t }: VariantProps) {
         <span className="bridge__arrow">
           <svg viewBox="0 0 120 20"><path d="M2 10 H110 M100 3 L112 10 L100 17" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
         </span>
-        <span className="bridge__node bridge__node--to">{x.programme} · {x.organization}</span>
+        <span className="bridge__node bridge__node--to">{x.programme?.split(' · ')[0]}<small>{x.organization}</small></span>
       </div>
       <Context x={x} t={t} />
       <div className="dossier__learn field">
@@ -103,7 +103,7 @@ function Masia({ x, t }: VariantProps) {
           <svg className="converge__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {strands.map((_, i) => <path key={i} d={`M0 ${10 + i * 20} C 50 ${10 + i * 20}, 50 50, 100 50`} fill="none" stroke="currentColor" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />)}
           </svg>
-          <div className="converge__target">{x.programme?.split(' · ')[0]}<span>{x.organization}</span></div>
+          <div className="converge__target">{x.workplace?.split(' · ')[0]}<span>{x.organization}</span></div>
         </div>
         <p>{x.significance}</p>
       </figure>
@@ -181,6 +181,7 @@ export default function Dossier({ id }: { id: ExperienceId }) {
               <div><dt className="visually-hidden">{t.ui.experience}</dt><dd className="dossier__role">{x.role}</dd></div>
               <div><dt>{t.ui.organization}</dt><dd>{x.organization}</dd></div>
               {x.programme ? <div><dt>{t.ui.programme}</dt><dd>{x.programme}</dd></div> : null}
+              {x.workplace ? <div><dt>{t.ui.workplace}</dt><dd>{x.workplace}</dd></div> : null}
               <div><dt>{t.ui.place}</dt><dd>{x.place}</dd></div>
               <div><dt>{t.ui.period}</dt><dd>{formatPeriod(e, lang, t.ui.present)}</dd></div>
             </dl>

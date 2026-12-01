@@ -84,6 +84,7 @@
 .bridge { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px dashed rgba(77, 95, 97, 0.6); }
 .bridge__node { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
 .bridge__node--to { text-align: right; font-weight: 600; }
+.bridge__node small { display: block; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: 0.2rem; }
 .bridge__arrow { width: 7rem; color: var(--accent); }
 .field__notes { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .field__notes li { counter-increment: n; background: #fbfcfa; padding: 1rem 1rem 1rem 3rem; position: relative; border-top: 3px solid var(--accent); }

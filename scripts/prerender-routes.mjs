@@ -7,7 +7,14 @@ import { pathToFileURL } from 'node:url';
 const dist = 'dist';
 const ssr = await import(pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href);
 const { render, allRoutes, routePath, pageTitle, BASE, CONTENT, LANGS, SITE_URL, EXPERIENCES } = ssr;
-const template = await readFile(join(dist, 'index.html'), 'utf8');
+let template = await readFile(join(dist, 'index.html'), 'utf8');
+// Precàrrega de les tipografies principals (subconjunt llatí) per evitar salts de text
+{
+  const { readdir } = await import('node:fs/promises');
+  const fonts = (await readdir(join(dist, 'assets'))).filter((f) => /^(cormorant-garamond-latin-wght-normal|manrope-latin-wght-normal)-.*\.woff2$/.test(f));
+  const links = fonts.map((f) => `<link rel="preload" href="${BASE}assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+  template = template.replace('</head>', `    ${links}\n  </head>`);
+}
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const setMeta = (html, re, value) => html.replace(re, (m, a, b) => `${a}${esc(value)}${b}`);

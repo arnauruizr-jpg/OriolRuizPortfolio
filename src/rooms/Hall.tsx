@@ -20,7 +20,7 @@ function box(door: Door) {
     style: { left: `${x0 / 16}%`, top: `${y0 / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
     cx: ((x0 + x1) / 2 / 1600) * 100,
     cy: ((y0 + y1) / 2 / 1000) * 100,
-    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${y0 / 10}%` },
+    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(door === 'despatx' ? 456 : y0) / 10}%` },
   };
 }
 

@@ -8,5 +8,5 @@ export const BASE = process.env.SITE_BASE ?? '/OriolRuizPortfolio/';
 export default defineConfig({
   base: BASE,
   plugins: [react()],
-  build: { target: 'es2020', cssCodeSplit: true },
+  build: { target: 'es2020', cssCodeSplit: false },
 });

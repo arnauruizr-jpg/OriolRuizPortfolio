@@ -4,10 +4,10 @@ import { applyMeta } from './utils/meta';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import PlanNav from './navigation/PlanNav';
-import Exterior from './rooms/Exterior';
-import Hall from './rooms/Hall';
 
 // Les estances es carreguen només quan es visiten
+const Exterior = lazy(() => import('./rooms/Exterior'));
+const Hall = lazy(() => import('./rooms/Hall'));
 const Bedroom = lazy(() => import('./rooms/Bedroom'));
 const Office = lazy(() => import('./rooms/Office'));
 const Garden = lazy(() => import('./rooms/Garden'));

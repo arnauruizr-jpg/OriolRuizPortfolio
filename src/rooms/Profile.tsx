@@ -39,7 +39,7 @@ export default function Profile() {
                   <h3 className="profile__role">
                     <Link to={{ room: 'expedient', id: e.id }}>{x.role}</Link>
                   </h3>
-                  <p className="profile__org">{x.organization}{x.programme ? ` · ${x.programme}` : ''} · {x.place}</p>
+                  <p className="profile__org">{x.organization}{x.programme ? ` · ${x.programme}` : ''}{x.workplace ? ` · ${x.workplace}` : ''} · {x.place}</p>
                   <ul className="profile__points">{x.learnings.slice(0, 4).map((l, i) => <li key={i}>{l}</li>)}</ul>
                 </div>
               </li>

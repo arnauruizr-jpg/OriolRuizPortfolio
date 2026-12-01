@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="site-footer on-dark">
       <span>© {new Date().getFullYear()} Oriol Ruiz</span>
-      <nav aria-label={t.ui.menu}>
+      <nav>
         <LangSwitch />
         <Link to={{ room: 'perfil' }}>{t.ui.profile}</Link>
         {HAS_CONTACT ? <Link to={{ room: 'contacte' }}>{t.ui.footerContact}</Link> : null}

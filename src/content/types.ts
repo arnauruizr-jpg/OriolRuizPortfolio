@@ -33,6 +33,8 @@ export interface ExperienceText {
   organization: string;
   place: string;
   programme?: string;
+  /** Lloc de treball concret, si és diferent de l'organització. */
+  workplace?: string;
   stage: string; // etapa narrativa (2017: Els primers passos...)
   context: string[];
   learnings: string[];

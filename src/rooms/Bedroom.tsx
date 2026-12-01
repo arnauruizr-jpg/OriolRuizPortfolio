@@ -46,7 +46,7 @@ function Shelf({ openBook, setOpenBook }: { openBook: BookId | null; setOpenBook
         </div>
         <div className="shelf__board" aria-hidden="true" />
       </div>
-      <div id={panelId} className="book-page" role="region" aria-live="polite" aria-label={openBook ? t.books[openBook].title : t.ui.shelf}>
+      <div id={panelId} className="book-page" role="region" aria-live="polite" aria-label={openBook ? t.books[openBook].title : t.ui.shelfHint}>
         {openBook ? (
           <div className={`book-page__inner book-page__inner--${openBook}`} key={openBook}>
             <p className="eyebrow">0{BOOKS.indexOf(openBook) + 1} · {t.ui.education}</p>
