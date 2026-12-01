@@ -70,12 +70,3 @@
 .hall-label__sub { text-shadow: 0 0 8px rgba(244, 239, 229, 1); }
 .hall-label[data-on='true'] { background: rgba(244, 239, 229, 0.96); box-shadow: 0 14px 30px rgba(30, 22, 14, 0.25); border-top-color: var(--terracotta); padding: 0.65rem 1rem 0.75rem; }
 .hall-label[data-on='true'] .hall-label__name { text-shadow: none; }
-/* Etiquetes sobre la fotografia: sempre llegibles */
-.hall-label { background: rgba(247, 242, 232, 0.9); border-top-color: var(--terracotta); box-shadow: 0 8px 24px rgba(30, 22, 14, 0.22); padding: 0.45rem 0.9rem 0.55rem; }
-.hall-label__name, .hall-label[data-on='true'] .hall-label__name { text-shadow: none; }
-.hall-label__sub { text-shadow: none; }
-/* Pantalles quasi quadrades (tauleta, finestra estreta): mostra les tres portes senceres */
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 16/10) {
-  .hall .stage { background: #3a2c1f; }
-  .hall .stage__frame { width: 100%; height: calc(100vw / 1.6); min-height: 0; }
-}

@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useRouter } from '../navigation/router';
 import { arrival } from '../navigation/arrival';
 import { href } from '../utils/routes';
-import { HALL_DOORS } from '../art/hotspots';
+import { HALL_DOORS } from '../art/HallArt';
 import { BASE } from '../utils/routes';
 import { useParallax } from '../hooks/useParallax';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
@@ -18,10 +18,10 @@ function box(door: Door) {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const poly = pts.map(([x, y]) => `${(((x - x0) / (x1 - x0)) * 100).toFixed(2)}% ${(((y - y0) / (y1 - y0)) * 100).toFixed(2)}%`).join(', ');
   return {
-    style: { left: `${x0 / 16}%`, top: `${(y0 - 6) / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
+    style: { left: `${x0 / 16}%`, top: `${(door === 'despatx' ? 384 : y0) / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
     cx: ((x0 + x1) / 2 / 1600) * 100,
     cy: ((y0 + y1) / 2 / 1000) * 100,
-    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(y0 - 6) / 10}%` },
+    labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(door === 'despatx' ? 384 : y0) / 10}%` },
   };
 }
 

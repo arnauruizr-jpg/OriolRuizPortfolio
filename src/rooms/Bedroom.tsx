@@ -5,7 +5,7 @@ import { useRouter } from '../navigation/router';
 import RoomHero from '../components/RoomHero';
 import Hotspot from '../components/Hotspot';
 import Link from '../components/Link';
-import { BEDROOM_HOTSPOTS } from '../art/hotspots';
+import { BEDROOM_HOTSPOTS } from '../art/RoomsArt';
 import { useReveal } from '../hooks/useReveal';
 import { BASE } from '../utils/routes';
 import './bedroom.css';

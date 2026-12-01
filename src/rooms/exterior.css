@@ -1,6 +1,6 @@
 .exterior .stage { background: #e9e0c8; touch-action: pan-x pan-y; }
-.exterior .stage { background: linear-gradient(#5f96d8, #82aee0); }
-.exterior .stage__frame { top: 63%; transform-origin: 50% 67.4%; will-change: transform; }
+.exterior .stage { background: #dcdcc8; }
+.exterior .stage__frame { top: 60%; transform-origin: 50% 70.5%; will-change: transform; }
 @media (max-aspect-ratio: 1/1) { .exterior .stage__frame { top: 54%; } }
 .exterior .layer { will-change: translate; }
 
@@ -15,9 +15,9 @@
 
 /* Porta: coordenades relatives a la il·lustració 1600×1000 */
 .door {
-  position: absolute; left: 43.625%; top: 53.1%; width: 12.81%; height: 28.7%;
+  position: absolute; left: 43.75%; top: 52%; width: 12.5%; height: 28%;
   padding: 0; border: 0; background: #1f1913; cursor: pointer;
-  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+  border-radius: 50% 50% 0 0 / 35.7% 35.7% 0 0;
   overflow: hidden; perspective: 900px;
 }
 .door:disabled { cursor: default; }
@@ -79,10 +79,3 @@
 
 @media (max-width: 640px) { .exterior-copy--bottom { bottom: 5.25rem; } .exterior-tagline { max-width: 24ch; } }
 .exterior .layer--fg { pointer-events: none; }
-.exterior-discipline { color: #1f1a14; text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 3px rgba(255, 255, 255, 0.8); }
-.exterior-tagline { color: #1f1a14; text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 3px rgba(255, 255, 255, 0.9); }
-.exterior .stage { background: #5a92d6; }
-.exterior .layer--house > img { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
-@media (max-aspect-ratio: 1/1) {
-  .exterior-copy--top { background: linear-gradient(rgba(247, 242, 232, 0.94) 70%, rgba(247, 242, 232, 0)); padding-bottom: 1.6rem; top: var(--header-h); padding-top: 0.5rem; }
-}
