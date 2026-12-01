@@ -4,7 +4,7 @@ import { useRouter } from '../navigation/router';
 import RoomHero from '../components/RoomHero';
 import Hotspot from '../components/Hotspot';
 import Link from '../components/Link';
-import { GardenArt } from '../art/GardenArt';
+import { BASE } from '../utils/routes';
 import { useReveal } from '../hooks/useReveal';
 import './garden.css';
 
@@ -16,7 +16,7 @@ export default function Garden() {
 
   return (
     <div className="garden">
-      <RoomHero art={<GardenArt />} eyebrow={t.rooms.jardi.subtitle} title={t.rooms.jardi.name} hint={t.rooms.jardi.teaser}>
+      <RoomHero art={<img src={`${BASE}assets/rooms/garden.webp`} alt="" decoding="async" fetchPriority="high" />} eyebrow={t.rooms.jardi.subtitle} title={t.rooms.jardi.name} hint={t.rooms.jardi.teaser}>
         {GARDEN_ITEMS.map((g) => (
           <Hotspot key={g.id} x={g.x} y={g.y} w={g.w} h={g.h} label={g[lang].title} onActivate={() => setOpen(g.id)} />
         ))}

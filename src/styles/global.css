@@ -207,7 +207,7 @@ p { margin: 0 0 1em; }
 }
 .stage__frame.portrait-shift { /* en mòbil vertical, desplaça el focus si cal */ }
 .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-.layer svg { width: 100%; height: 100%; }
+.layer svg, .layer > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 
 /* ---------- Sala genèrica ---------- */
 .room-page { background: var(--lime); }
@@ -309,4 +309,13 @@ html[data-transition='leave']::view-transition-new(root) { animation-name: vt-ar
   .plan-toggle { padding: 0.5rem; width: 52px; height: 52px; justify-content: center; border-radius: 50%; }
   .plan-toggle__text { display: none; }
   .plan-panel { bottom: calc(clamp(0.75rem, 2.5vw, 1.75rem) + 62px); }
+}
+
+/* Velo clar a l'esquerra perquè el títol es llegeixi sobre les fotografies */
+@media (min-aspect-ratio: 1/1) {
+  .room-hero .stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(90deg, rgba(247, 242, 232, 0.86) 0, rgba(247, 242, 232, 0.55) 22%, rgba(247, 242, 232, 0) 42%);
+  }
+  .room-hero--dark .stage::after { background: linear-gradient(90deg, rgba(30, 22, 14, 0.75) 0, rgba(30, 22, 14, 0) 46%); }
 }

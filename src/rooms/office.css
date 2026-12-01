@@ -135,3 +135,14 @@
 .office-outro__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .folders--list .folder-slot { position: static; width: auto; transform: none; }
 .folders--list .folder--nexes .folder__face::after { right: 5%; }
+
+/* Les carpetes ja són a la fotografia: aquí només hi ha l'etiqueta i la zona clicable */
+.folders--desk .folder-slot, .folders--desk .folder-slot--w3 { transform: translate(0, -50%) rotate(var(--rot)); transform-origin: 50% 50%; }
+.folders--desk .folder { background: transparent; box-shadow: none; display: grid; place-items: center; min-height: 9vw; position: relative; }
+.folders--desk .folder::before { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 0 rgba(255, 240, 200, 0); transition: box-shadow 0.4s, background 0.4s; }
+.folders--desk .folder:hover::before, .folders--desk .folder:focus-visible::before { background: rgba(255, 244, 214, 0.2); box-shadow: inset 0 0 0 2px rgba(255, 240, 200, 0.85); }
+.folders--desk .folder:hover, .folders--desk .folder:focus-visible { transform: translateY(-3%); }
+.folders--desk .folder__tab { position: static; background: rgba(247, 242, 232, 0.9); color: var(--charcoal); padding: 0.15rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem; width: max-content; }
+.folders--desk .folder__face { background: rgba(247, 242, 232, 0.92); color: var(--charcoal); padding: 0.45rem 0.7rem 0.55rem; text-align: center; max-width: 92%; box-shadow: 0 6px 16px rgba(30, 20, 10, 0.3); position: relative; }
+.folders--desk .folder__title { font-size: clamp(0.8rem, 0.9vw, 1.05rem); line-height: 1.15; }
+.folders--desk .folder__role, .folders--desk .folder__org { color: var(--charcoal-soft); }

@@ -97,3 +97,13 @@ El repositori és públic. No s'hi ha de pujar documentació privada, dades de c
 ## Llicències
 
 Codi i il·lustracions: © Oriol Ruiz. Tipografies Cormorant Garamond i Manrope: SIL Open Font License 1.1. React, Vite i GSAP: llicències dels seus autors.
+
+## Il·lustracions (baked)
+
+Les escenes són SVG procedurals (`src/art/*`) amb textures (pedra, calç, fusta, teula) que es **precompilen a WebP**
+amb `npm run bake` (Playwright + sharp) i es desen a `public/assets/`. Si canvies una il·lustració, torna a executar
+`npm run bake` i fes commit de les imatges resultants.
+
+### Fotografies de les estances
+Des de la ronda 3 les escenes (`public/assets/exterior/photo.webp`, `hall/`, `rooms/`) són imatges generades amb IA
+(1600×1000, 16:10). Les zones pulsables són a `src/art/hotspots.ts` (cal reajustar-les si es canvia una imatge).

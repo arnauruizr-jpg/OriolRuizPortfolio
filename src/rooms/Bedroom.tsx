@@ -5,7 +5,7 @@ import { useRouter } from '../navigation/router';
 import RoomHero from '../components/RoomHero';
 import Hotspot from '../components/Hotspot';
 import Link from '../components/Link';
-import { BEDROOM_HOTSPOTS, BedroomArt } from '../art/BedroomArt';
+import { BEDROOM_HOTSPOTS } from '../art/hotspots';
 import { useReveal } from '../hooks/useReveal';
 import { BASE } from '../utils/routes';
 import './bedroom.css';
@@ -117,7 +117,7 @@ export default function Bedroom() {
 
   return (
     <div className="bedroom">
-      <RoomHero art={<BedroomArt />} eyebrow={t.rooms.habitacio.subtitle} title={t.rooms.habitacio.name} hint={t.rooms.habitacio.teaser}>
+      <RoomHero art={<img src={`${BASE}assets/rooms/bedroom.webp`} alt="" decoding="async" fetchPriority="high" />} eyebrow={t.rooms.habitacio.subtitle} title={t.rooms.habitacio.name} hint={t.rooms.habitacio.teaser}>
         <Hotspot {...hs.shelf} label={t.ui.shelf} onActivate={() => scrollTo('formacio')} />
         <Hotspot {...hs.notebook} label={t.ui.values} onActivate={() => scrollTo('valors')} />
       </RoomHero>

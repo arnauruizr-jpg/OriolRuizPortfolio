@@ -5,8 +5,10 @@ import { arrival } from '../navigation/arrival';
 import { href } from '../utils/routes';
 import { useParallax } from '../hooks/useParallax';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
-import { DoorInterior, ForegroundLayer, HillsLayer, HouseLayer, SkyLayer } from '../art/ExteriorArt';
+import { BASE } from '../utils/routes';
 import './exterior.css';
+
+const img = (n: string) => `${BASE}assets/exterior/${n}.webp`;
 
 export default function Exterior() {
   const { t, lang, navigate } = useRouter();
@@ -36,7 +38,6 @@ export default function Exterior() {
       .to(q('.door-leaf--r'), { rotateY: -104, duration: 1.5, ease: 'power2.inOut' }, 0.06)
       .to(q('.door__light'), { opacity: 1, duration: 1.2 }, 0.2)
       .to(frame, { scale: 7.5, duration: 2.1, ease: 'power3.in' }, 0.25)
-      .to(q('.layer--fg'), { scale: 1.6, opacity: 0, duration: 1.3, ease: 'power2.in' }, 0.25)
       .to(q('.exterior-copy'), { opacity: 0, y: -20, duration: 0.5 }, 0)
       .to(stageRef.current!.querySelector('.threshold-glow'), { opacity: 1, duration: 0.5 }, 1.95);
   };
@@ -74,10 +75,8 @@ export default function Exterior() {
       <h1 className="visually-hidden">Oriol Ruiz — {t.exterior.discipline}</h1>
       <div className="stage" ref={stageRef}>
         <div className="stage__frame" ref={frameRef}>
-          <div className="layer" data-depth="0.15"><SkyLayer /></div>
-          <div className="layer" data-depth="0.35"><HillsLayer /></div>
-          <div className="layer layer--house" data-depth="0.7">
-            <HouseLayer />
+          <div className="layer layer--house" data-depth="0.5">
+            <img src={img('scene')} alt="" decoding="async" fetchPriority="high" />
             <button
               type="button"
               className="door"
@@ -85,13 +84,12 @@ export default function Exterior() {
               aria-label={`${t.exterior.enter}: ${t.ui.houseName}`}
               disabled={entering}
             >
-              <span className="door__interior"><DoorInterior /></span>
+              <span className="door__interior"><img src={img('door-interior')} alt="" /></span>
               <span className="door__light" />
-              <span className="door-leaf door-leaf--l"><span className="door-leaf__ring" /></span>
-              <span className="door-leaf door-leaf--r" />
+              <span className="door-leaf door-leaf--l"><img src={img('door-l')} alt="" /></span>
+              <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
             </button>
           </div>
-          <div className="layer layer--fg" data-depth="1.3"><ForegroundLayer /></div>
         </div>
         <div className="threshold-glow" aria-hidden="true" />
 

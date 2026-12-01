@@ -7,4 +7,3 @@
 .garden-note { margin-top: 2rem; background: var(--lime); padding: 2rem; border-left: 4px solid var(--olive); }
 .garden-back { margin-top: 3rem; }
 @media (max-width: 760px) { .garden-intro__grid { grid-template-columns: 1fr; } }
-@media (min-aspect-ratio: 1/1) { .garden .room-hero__copy { left: 24vw; } }

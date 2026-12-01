@@ -8,3 +8,4 @@ dist/
 private/
 *PORTFOLIO*.pdf
 dist-ssr/
+.bake-tmp/
