@@ -38,9 +38,9 @@ export default function PlanNav() {
 
   return (
     <div className="no-print">
-      <button ref={btn} type="button" className="plan-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+      <button ref={btn} type="button" className="plan-toggle" aria-expanded={open} aria-controls={id} aria-label={open ? t.ui.close : t.ui.plan} onClick={() => setOpen((o) => !o)}>
         <PlanIcon />
-        <span>{open ? t.ui.close : t.ui.plan}</span>
+        <span className="plan-toggle__text" aria-hidden="true">{open ? t.ui.close : t.ui.plan}</span>
       </button>
       {open ? (
         <div className="plan-panel" id={id} ref={panel} role="dialog" aria-label={t.ui.plan}>

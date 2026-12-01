@@ -305,3 +305,8 @@ html[data-transition='leave']::view-transition-new(root) { animation-name: vt-ar
 }
 .hotspot:hover .hotspot__label, .hotspot:focus-visible .hotspot__label { opacity: 1; transform: translate(-50%, 0); }
 @media (hover: none) { .hotspot__label { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 640px) {
+  .plan-toggle { padding: 0.5rem; width: 52px; height: 52px; justify-content: center; border-radius: 50%; }
+  .plan-toggle__text { display: none; }
+  .plan-panel { bottom: calc(clamp(0.75rem, 2.5vw, 1.75rem) + 62px); }
+}
