@@ -16,7 +16,7 @@
   position: absolute; display: block; cursor: pointer;
   background: rgba(255, 233, 184, 0); transition: background-color 0.5s var(--ease-out);
 }
-.hall-door:hover, .hall-door:focus-visible { background: rgba(255, 233, 184, 0.16); }
+.hall-door:hover, .hall-door:focus-visible { background: radial-gradient(ellipse at 50% 60%, rgba(255, 233, 184, 0.34), rgba(255, 233, 184, 0.08) 70%); box-shadow: 0 0 60px 10px rgba(255, 226, 160, 0.35); }
 .hall-door:focus-visible { outline: none; background: rgba(255, 233, 184, 0.3); }
 
 .hall-label {

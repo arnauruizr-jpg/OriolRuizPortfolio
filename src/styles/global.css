@@ -207,7 +207,7 @@ p { margin: 0 0 1em; }
 }
 .stage__frame.portrait-shift { /* en mòbil vertical, desplaça el focus si cal */ }
 .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-.layer svg { width: 100%; height: 100%; }
+.layer svg, .layer > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 
 /* ---------- Sala genèrica ---------- */
 .room-page { background: var(--lime); }
