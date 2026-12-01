@@ -1,0 +1,10 @@
+.garden-intro { background: #ece4d0; }
+.garden-intro__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+.garden-intro__text .lede { font-size: var(--step-2); line-height: 1.3; }
+.garden-items { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.garden-items button { border: 1px solid var(--olive); background: transparent; padding: 0.5rem 1rem; cursor: pointer; min-height: 44px; }
+.garden-items button[aria-expanded='true'] { background: var(--olive); color: var(--lime); }
+.garden-note { margin-top: 2rem; background: var(--lime); padding: 2rem; border-left: 4px solid var(--olive); }
+.garden-back { margin-top: 3rem; }
+@media (max-width: 760px) { .garden-intro__grid { grid-template-columns: 1fr; } }
+@media (min-aspect-ratio: 1/1) { .garden .room-hero__copy { left: 24vw; } }

@@ -1,0 +1,29 @@
+.profile { max-width: 60rem; margin: 0 auto; padding: calc(var(--header-h) + clamp(2rem, 6vw, 4rem)) clamp(1.25rem, 5vw, 3rem) 5rem; }
+.profile__head { border-bottom: 2px solid var(--charcoal); padding-bottom: 2rem; margin-bottom: 2rem; }
+.profile__head .display { margin: 0.4rem 0 0.6rem; }
+.profile__headline { font-family: var(--serif); font-size: var(--step-1); font-style: italic; margin: 0 0 1.5rem; }
+.profile__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.profile__block { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 2rem; padding: 1.75rem 0; border-bottom: 1px solid rgba(48, 45, 39, 0.15); }
+.profile__h { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--olive-text); padding-top: 0.35rem; }
+.profile__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+.profile__item { display: grid; grid-template-columns: 11rem 1fr; gap: 1.25rem; }
+.profile__when { font-size: 0.88rem; color: var(--charcoal-soft); padding-top: 0.3rem; }
+.profile__role { font-size: 1.45rem; font-weight: 600; }
+.profile__role a { text-decoration: none; }
+.profile__role a:hover { text-decoration: underline; }
+.is-current .profile__role { color: var(--terracotta); }
+.profile__org { margin: 0.2rem 0 0.5rem; font-weight: 600; font-size: 0.95rem; }
+.profile__points { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--charcoal-soft); }
+.profile__edu, .profile__contact { margin: 0; padding-left: 1.1rem; }
+.profile__edu li { font-family: var(--serif); font-size: 1.3rem; }
+.profile__skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.profile__skills li { border: 1px solid rgba(48, 45, 39, 0.35); padding: 0.3rem 0.75rem; font-size: 0.92rem; }
+@media (max-width: 700px) {
+  .profile__block, .profile__item { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+@media print {
+  .profile { padding: 0; max-width: none; }
+  .profile__head .display { font-size: 30pt; }
+  .profile__block { break-inside: avoid; padding: 10pt 0; }
+  .profile a { text-decoration: none; color: #000; }
+}

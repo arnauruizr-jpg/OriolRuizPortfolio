@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+# Documents de treball privats: no s'han de publicar mai
+private/
+*PORTFOLIO*.pdf
+dist-ssr/
