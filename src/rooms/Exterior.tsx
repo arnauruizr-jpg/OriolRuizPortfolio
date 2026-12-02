@@ -31,15 +31,29 @@ export default function Exterior() {
     }
     setEntering(true);
     const frame = frameRef.current!;
-    const q = gsap.utils.selector(frame);
+    const stage = stageRef.current!;
+    const q = gsap.utils.selector(stage);
+    const L = q('.door-leaf--l'), R = q('.door-leaf--r');
+    gsap.set([L, R], { filter: 'brightness(1)' });
     tl.current = gsap
-      .timeline({ onComplete: goHall })
-      .to(q('.door-leaf--l'), { rotateY: 104, duration: 1.5, ease: 'power2.inOut' }, 0)
-      .to(q('.door-leaf--r'), { rotateY: -104, duration: 1.5, ease: 'power2.inOut' }, 0.06)
-      .to(q('.door__light'), { opacity: 1, duration: 1.2 }, 0.2)
-      .to(frame, { scale: 7.5, duration: 2.1, ease: 'power3.in' }, 0.25)
-      .to(q('.exterior-copy'), { opacity: 0, y: -20, duration: 0.5 }, 0)
-      .to(stageRef.current!.querySelector('.threshold-glow'), { opacity: 1, duration: 0.5 }, 1.95);
+      .timeline({ onComplete: goHall, defaults: { overwrite: 'auto' } })
+      // el text i l'indicador s'aparten
+      .to(q('.exterior-copy, .door-cue, .door-halo'), { opacity: 0, duration: 0.45, ease: 'power1.out' }, 0)
+      // el pany cedeix: un petit joc de les fulles
+      .to(L, { rotateY: 6, duration: 0.18, ease: 'power2.out' }, 0.05)
+      .to(R, { rotateY: -6, duration: 0.18, ease: 'power2.out' }, 0.08)
+      .to([L, R], { rotateY: 0, duration: 0.16, ease: 'power2.in' }, 0.25)
+      // la càmera s'atansa una mica mentre la porta s'obre
+      .to(frame, { scale: 1.22, duration: 1.1, ease: 'power1.inOut' }, 0.2)
+      .to(L, { rotateY: 102, filter: 'brightness(0.55)', duration: 1.55, ease: 'power3.inOut' }, 0.42)
+      .to(R, { rotateY: -102, filter: 'brightness(0.55)', duration: 1.55, ease: 'power3.inOut' }, 0.5)
+      .fromTo(q('.door__interior img'), { scale: 1.18 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0.42)
+      .to(q('.door__light'), { opacity: 0.55, duration: 1.1, ease: 'power1.inOut' }, 0.6)
+      .to(q('.door-spill'), { opacity: 1, duration: 1.1, ease: 'power1.inOut' }, 0.7)
+      .to(q('.exterior-vignette'), { opacity: 1, duration: 1.4, ease: 'power1.in' }, 1.1)
+      // creuem el llindar
+      .to(frame, { scale: 9, duration: 1.5, ease: 'power3.in' }, 1.45)
+      .to(q('.threshold-glow'), { opacity: 1, duration: 0.45, ease: 'power1.in' }, 2.55);
   };
 
   const skip = () => {
@@ -77,6 +91,8 @@ export default function Exterior() {
         <div className="stage__frame" ref={frameRef}>
           <div className="layer layer--house" data-depth="0.5">
             <img src={img('scene')} alt="" decoding="async" fetchPriority="high" />
+            <span className="door-spill" aria-hidden="true" />
+            <span className="door-halo" aria-hidden="true" />
             <button
               type="button"
               className="door"
@@ -89,8 +105,13 @@ export default function Exterior() {
               <span className="door-leaf door-leaf--l"><img src={img('door-l')} alt="" /></span>
               <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
             </button>
+            <span className="door-cue" aria-hidden="true">
+              <span className="door-cue__text">{t.exterior.knock}</span>
+              <span className="door-cue__arrow" />
+            </span>
           </div>
         </div>
+        <div className="exterior-vignette" aria-hidden="true" />
         <div className="threshold-glow" aria-hidden="true" />
 
         <div className="exterior-copy exterior-copy--top">

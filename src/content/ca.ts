@@ -86,6 +86,7 @@ const ca: SiteContent = {
     tagline: 'Cada persona té una història. Aquesta és la meva.',
     enter: 'Entra a casa',
     skip: 'Ves directament al rebedor',
+    knock: 'Pica a la porta',
   },
   rooms: {
     habitacio: {

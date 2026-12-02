@@ -1,7 +1,7 @@
 .exterior .stage { background: #e9e0c8; touch-action: pan-x pan-y; }
 .exterior .stage { background: linear-gradient(#5f96d8, #82aee0); }
-.exterior .stage__frame { top: 63%; transform-origin: 59.7% 71.2%; will-change: transform; }
-@media (max-aspect-ratio: 1/1) { .exterior .stage__frame { top: 54%; } }
+.exterior .stage__frame { top: 50%; transform-origin: 59.7% 71.2%; will-change: transform; }
+@media (max-aspect-ratio: 1/1) { .exterior .stage__frame { top: 44%; } }
 .exterior .layer { will-change: translate; }
 
 /* Moviment ambiental subtil */
@@ -82,7 +82,6 @@
 .exterior-discipline { color: #1f1a14; text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 3px rgba(255, 255, 255, 0.8); }
 .exterior-tagline { color: #1f1a14; text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 3px rgba(255, 255, 255, 0.9); }
 .exterior .stage { background: #5a92d6; }
-.exterior .layer--house > img { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
 @media (max-aspect-ratio: 1/1) {
   .exterior-copy--top { background: linear-gradient(rgba(247, 242, 232, 0.94) 70%, rgba(247, 242, 232, 0)); padding-bottom: 1.6rem; top: var(--header-h); padding-top: 0.5rem; }
 }
@@ -102,3 +101,47 @@
   .exterior-actions { justify-content: flex-start; }
 }
 @media (max-aspect-ratio: 1/1) { .exterior .stage__frame { left: calc(50% - 0.097 * max(100vw, 160svh)); } }
+
+/* ---------- La porta: que es vegi que és el que cal picar ---------- */
+.door-halo, .door-spill { position: absolute; pointer-events: none; }
+.door-halo {
+  left: 54.65%; top: 60.15%; width: 10.16%; height: 22.1%;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0; z-index: 1;
+  box-shadow: 0 0 0 2px rgba(255, 222, 150, 0.85), 0 0 26px 6px rgba(255, 206, 120, 0.55);
+  animation: door-halo 2.4s ease-in-out infinite;
+}
+@keyframes door-halo {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 222, 150, 0.35), 0 0 12px 2px rgba(255, 206, 120, 0.2); }
+  50% { box-shadow: 0 0 0 3px rgba(255, 226, 160, 0.95), 0 0 46px 14px rgba(255, 206, 120, 0.6); }
+}
+.door { z-index: 2; }
+.door-spill {
+  left: 49.5%; top: 81.6%; width: 20.5%; height: 13%; z-index: 1; opacity: 0;
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255, 228, 160, 0.85), rgba(255, 210, 130, 0.35) 45%, rgba(255, 210, 130, 0) 75%);
+  mix-blend-mode: screen;
+}
+.door-cue {
+  position: absolute; left: 59.73%; top: 60.15%; z-index: 3; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 2.2vw)); display: grid; justify-items: center; gap: 0.35rem;
+  animation: door-cue 1.8s ease-in-out infinite;
+}
+.door-cue__text {
+  background: rgba(250, 245, 234, 0.95); color: var(--charcoal); border-radius: 999px; white-space: nowrap;
+  padding: 0.45rem 1rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(40, 28, 14, 0.3);
+}
+.door-cue__arrow { width: 14px; height: 14px; border-right: 3px solid #fff7e4; border-bottom: 3px solid #fff7e4; transform: rotate(45deg); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+@keyframes door-cue { 0%, 100% { margin-top: 0; } 50% { margin-top: 10px; } }
+.door:not(:disabled):hover ~ .door-cue .door-cue__text, .door:focus-visible ~ .door-cue .door-cue__text { background: var(--terracotta); color: #fff; }
+.exterior-vignette {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 4;
+  background: radial-gradient(ellipse 40% 45% at 50% 55%, rgba(20, 12, 4, 0) 40%, rgba(20, 12, 4, 0.75) 100%);
+}
+.threshold-glow { z-index: 5; }
+.door-leaf { will-change: transform, filter; }
+@media (prefers-reduced-motion: reduce) { .door-halo, .door-cue { animation: none; } }
+@media (max-width: 640px) { .door-cue__text { font-size: 0.72rem; padding: 0.4rem 0.8rem; } }
+@media (max-aspect-ratio: 1/1) {
+  .exterior .stage__frame { top: 44%; height: 112%; width: max(112vw, calc(112svh * 1.6)); left: calc(50% - 0.097 * max(112vw, calc(112svh * 1.6))); }
+  .exterior-copy--bottom { bottom: 1rem; }
+}

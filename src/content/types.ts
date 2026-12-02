@@ -47,7 +47,7 @@ export interface SiteContent {
   meta: { title: string; description: string; ogAlt: string };
   ui: Record<string, string>;
   slugs: Record<Exclude<RoomKey, 'expedient' | 'exterior'>, string>;
-  exterior: { discipline: string; tagline: string; enter: string; skip: string };
+  exterior: { discipline: string; tagline: string; enter: string; skip: string; knock: string };
   rooms: Record<'habitacio' | 'despatx' | 'jardi', { name: string; subtitle: string; teaser: string }>;
   about: { intro: string[]; roots: string[]; closing: string; toOffice: string };
   books: Record<BookId, { spine: string; title: string; body: string[] }>;
