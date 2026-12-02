@@ -59,7 +59,29 @@ export const SITE_URL = 'https://arnauruizr-jpg.github.io/OriolRuizPortfolio/';
  * { id: 'lectures', x: 1260, y: 740, w: 90, h: 50, ca: { title: 'Lectures', text: '…' }, es: { title: 'Lecturas', text: '…' } }
  */
 export interface GardenItem {
-  id: string; x: number; y: number; w: number; h: number;
+  id: string; x: number; y: number; w: number; h: number; icon: string;
   ca: { title: string; text: string }; es: { title: string; text: string };
 }
-export const GARDEN_ITEMS: GardenItem[] = [];
+/** Aficions (indicades per l'Arnau; pendents que l'Oriol les revisi i les completi). Coordenades del marc 1600×1000. */
+export const GARDEN_ITEMS: GardenItem[] = [
+  {
+    id: 'futbol', x: 1312, y: 692, w: 86, h: 86, icon: '⚽',
+    ca: { title: 'El futbol', text: "La pilota sempre a prop. El futbol m'ensenya el mateix que la feina: ningú guanya sol, i l'equip es construeix cada dia." },
+    es: { title: 'El fútbol', text: 'La pelota siempre cerca. El fútbol me enseña lo mismo que el trabajo: nadie gana solo, y el equipo se construye cada día.' },
+  },
+  {
+    id: 'muntanya', x: 1330, y: 280, w: 260, h: 140, icon: '⛰️',
+    ca: { title: 'La muntanya', text: 'Caminar, pujar i mirar lluny. A la muntanya desconnecto i recupero la calma per tornar amb energia.' },
+    es: { title: 'La montaña', text: 'Caminar, subir y mirar lejos. En la montaña desconecto y recupero la calma para volver con energía.' },
+  },
+  {
+    id: 'familia', x: 160, y: 612, w: 390, h: 170, icon: '🫶',
+    ca: { title: 'La família', text: "El banc on tot comença. Passar temps amb la família és el que em fa tocar de peus a terra i d'on surten els meus valors." },
+    es: { title: 'La familia', text: 'El banco donde todo empieza. Pasar tiempo con la familia es lo que me mantiene con los pies en el suelo y de donde salen mis valores.' },
+  },
+  {
+    id: 'cuina', x: 1395, y: 555, w: 205, h: 180, icon: '🍲',
+    ca: { title: 'La cuina', text: 'Cuinar amb temps i per als altres. Una taula parada és una de les millors maneres de compartir.' },
+    es: { title: 'La cocina', text: 'Cocinar con calma y para los demás. Una mesa puesta es una de las mejores maneras de compartir.' },
+  },
+];
