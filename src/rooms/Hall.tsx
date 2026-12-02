@@ -11,6 +11,11 @@ import './hall.css';
 
 type Door = keyof typeof HALL_DOORS;
 const ORDER: Door[] = ['habitacio', 'despatx', 'jardi'];
+/** Partícules de pols dins la llum: [x%, y%, retard s, durada s] */
+const MOTES: [number, number, number, number][] = Array.from({ length: 34 }, (_, i) => {
+  const r = (n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+  return [+(r(1) * 100).toFixed(1), +(25 + r(2) * 60).toFixed(1), +(r(3) * 9).toFixed(1), +(9 + r(4) * 8).toFixed(1)];
+});
 
 function box(door: Door) {
   const pts = HALL_DOORS[door];
@@ -22,6 +27,7 @@ function box(door: Door) {
     cx: ((x0 + x1) / 2 / 1600) * 100,
     cy: ((y0 + y1) / 2 / 1000) * 100,
     labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(y0 - 6) / 10}%` },
+    glow: { left: `${x0 / 16}%`, top: `${y0 / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, borderRadius: `50% 50% 0 0 / ${(((x1 - x0) / 2 / (y1 - y0)) * 100).toFixed(1)}% ${(((x1 - x0) / 2 / (y1 - y0)) * 100).toFixed(1)}% 0 0` },
   };
 }
 
@@ -49,7 +55,10 @@ export default function Hall() {
     const b = box(door);
     gsap.timeline({ onComplete: () => navigate({ room: door }, { transition: 'enter' }) })
       .set(frame.current, { transformOrigin: `${b.cx}% ${b.cy}%` })
-      .to(frame.current, { scale: 2.6, duration: 0.9, ease: 'power2.in' });
+      .to(`.hall-glow-door--${door}`, { opacity: 1, scale: 1.04, duration: 0.5, ease: 'power2.out' }, 0)
+      .to(frame.current, { scale: 1.08, duration: 0.45, ease: 'power1.out' }, 0)
+      .to(frame.current, { scale: 3.2, duration: 0.95, ease: 'power3.in' }, 0.4)
+      .to('.hall-flash', { opacity: 1, duration: 0.4, ease: 'power1.in' }, 1.0);
   };
 
   return (
@@ -58,6 +67,15 @@ export default function Hall() {
       <div className="stage" ref={stage}>
         <div className="stage__frame" ref={frame}>
           <div className="layer" data-depth="0.4"><img src={`${BASE}assets/hall/hall.webp`} alt="" decoding="async" fetchPriority="high" /></div>
+          <div className="hall-rays" aria-hidden="true" />
+          <div className="hall-motes" aria-hidden="true">
+            {MOTES.map((m, i) => <span key={i} style={{ left: `${m[0]}%`, top: `${m[1]}%`, animationDelay: `${m[2]}s`, animationDuration: `${m[3]}s` }} />)}
+          </div>
+          {ORDER.map((door, i) => (
+            <span key={door} className={`hall-glow-door hall-glow-door--${door}`} data-on={active === door} style={{ ...box(door).glow, animationDelay: `${i * 0.8}s` }} aria-hidden="true">
+              <span className="hall-glow-door__floor" />
+            </span>
+          ))}
           {ORDER.map((door) => {
             const b = box(door);
             return (
@@ -86,10 +104,12 @@ export default function Hall() {
                 <span className="hall-label__name">{t.rooms[door].name}</span>
                 <span className="hall-label__sub">{t.rooms[door].subtitle}</span>
                 <span className="hall-label__teaser">{t.rooms[door].teaser}</span>
+                <span className="hall-label__go">{t.ui.enterRoom} →</span>
               </div>
             );
           })}
         </div>
+        <div className="hall-flash" aria-hidden="true" />
       </div>
 
       {/* Directori de les estances (també serveix com a navegació alternativa accessible) */}
