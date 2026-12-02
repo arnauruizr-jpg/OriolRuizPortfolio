@@ -1,4 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import gsap from 'gsap';
+import { arrival } from '../navigation/arrival';
 import { EXPERIENCES } from '../content';
 import type { ExperienceId, ExperienceMeta, ExperienceText, SiteContent } from '../content';
 import { useRouter } from '../navigation/router';
@@ -123,7 +125,38 @@ export default function Dossier({ id }: { id: ExperienceId }) {
   const x = t.experiences[id];
   const prev = EXPERIENCES[idx - 1];
   const next = EXPERIENCES[idx + 1];
-  const close = () => navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true });
+  const dialog = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>(reduced ? 'open' : 'closed');
+  const close = () => {
+    if (reduced) { navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true }); return; }
+    setPhase('closing');
+    window.setTimeout(() => navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true }), 650);
+  };
+
+  // L'expedient surt volant des de la carpeta de la taula i la coberta s'obre
+  useLayoutEffect(() => {
+    const d = dialog.current;
+    if (!d || reduced) return;
+    setPhase('closed');
+    const from = arrival.folderRect;
+    arrival.folderRect = null;
+    const cover = d.querySelector<HTMLElement>('.dossier__cover');
+    let tw: gsap.core.Tween | null = null;
+    if (from && cover) {
+      const c = cover.getBoundingClientRect();
+      const dr = d.getBoundingClientRect();
+      const s = Math.min(from.width / c.width, 1);
+      const ox = ((c.left + c.width / 2 - dr.left) / dr.width) * 100;
+      const oy = ((c.top + c.height / 2 - dr.top) / dr.height) * 100;
+      tw = gsap.fromTo(d,
+        { transformOrigin: `${ox}% ${oy}%`, x: from.left + from.width / 2 - (c.left + c.width / 2), y: from.top + from.height / 2 - (c.top + c.height / 2), scale: s, rotateX: 48, opacity: 0.6 },
+        { x: 0, y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.75, ease: 'power3.out', clearProps: 'transform,opacity' });
+    } else {
+      tw = gsap.fromTo(d, { y: 30, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform,opacity' });
+    }
+    const t1 = window.setTimeout(() => setPhase('open'), from ? 700 : 300);
+    return () => { tw?.kill(); window.clearTimeout(t1); };
+  }, [id, reduced]);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -138,13 +171,14 @@ export default function Dossier({ id }: { id: ExperienceId }) {
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     panel.current?.scrollTo(0, 0);
+    dialog.current?.scrollTo(0, 0);
   }, [id]);
 
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') { ev.preventDefault(); close(); }
-      if (ev.key === 'Tab' && panel.current) {
-        const f = Array.from(panel.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'));
+      if (ev.key === 'Tab' && dialog.current) {
+        const f = Array.from(dialog.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'));
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
@@ -161,44 +195,62 @@ export default function Dossier({ id }: { id: ExperienceId }) {
     <div className="dossier-layer">
       <div className="dossier-backdrop" onClick={close} aria-hidden="true" />
       <div
-        className={`dossier dossier--${id}${reduced ? '' : ' dossier--animate'}`}
+        className={`dossier dossier--${id}`}
+        data-phase={phase}
         role="dialog"
         aria-modal="true"
         aria-labelledby="dossier-title"
-        ref={panel}
+        ref={dialog}
         key={id}
       >
-        {!reduced ? <span className="dossier__cover" aria-hidden="true" /> : null}
-        <div className="dossier__bar">
-          <button type="button" className="dossier__close" onClick={close}>← {t.ui.backToOffice}</button>
-          <span className="dossier__years">{yearsLabel(e, t.ui.present)}</span>
-        </div>
-        <article className="dossier__page">
-          <header className="dossier__head">
-            <p className="eyebrow">{x.stage}{e.end === null ? ` · ${t.ui.current}` : ''}</p>
-            <h2 id="dossier-title" ref={heading} tabIndex={-1} className="dossier__title">{x.narrativeTitle}</h2>
-            <dl className="dossier__meta">
-              <div><dt className="visually-hidden">{t.ui.experience}</dt><dd className="dossier__role">{x.role}</dd></div>
-              <div><dt>{t.ui.organization}</dt><dd>{x.organization}</dd></div>
-              {x.programme ? <div><dt>{t.ui.programme}</dt><dd>{x.programme}</dd></div> : null}
-              {x.workplace ? <div><dt>{t.ui.workplace}</dt><dd>{x.workplace}</dd></div> : null}
-              <div><dt>{t.ui.place}</dt><dd>{x.place}</dd></div>
-              <div><dt>{t.ui.period}</dt><dd>{formatPeriod(e, lang, t.ui.present)}</dd></div>
-            </dl>
-          </header>
-          <div className="dossier__body">
-            <Variant x={x} e={e} t={t} />
-            <section className="dossier__skills" aria-label={t.ui.skills}>
-              <h3 className="dossier__h">{t.ui.skills}</h3>
-              <ul>{e.competencies.map((c) => <li key={c}>{t.competencies[c]}</li>)}</ul>
-            </section>
+        <div className="dossier__spread">
+          <div className="dossier__left">
+            <div className="dossier__bar">
+              <button type="button" className="dossier__close" onClick={close}>← {t.ui.backToOffice}</button>
+              <span className="dossier__years">{yearsLabel(e, t.ui.present)}</span>
+            </div>
+            <header className="dossier__head">
+              <p className="eyebrow">{x.stage}{e.end === null ? ` · ${t.ui.current}` : ''}</p>
+              <h2 id="dossier-title" ref={heading} tabIndex={-1} className="dossier__title">{x.narrativeTitle}</h2>
+              <dl className="dossier__meta">
+                <div><dt className="visually-hidden">{t.ui.experience}</dt><dd className="dossier__role">{x.role}</dd></div>
+                <div><dt>{t.ui.organization}</dt><dd>{x.organization}</dd></div>
+                {x.programme ? <div><dt>{t.ui.programme}</dt><dd>{x.programme}</dd></div> : null}
+                {x.workplace ? <div><dt>{t.ui.workplace}</dt><dd>{x.workplace}</dd></div> : null}
+                <div><dt>{t.ui.place}</dt><dd>{x.place}</dd></div>
+                <div><dt>{t.ui.period}</dt><dd>{formatPeriod(e, lang, t.ui.present)}</dd></div>
+              </dl>
+            </header>
+            <span className="dossier__clip" aria-hidden="true" />
           </div>
-          <nav className="dossier__nav" aria-label={t.ui.files}>
-            {prev ? <Link to={{ room: 'expedient', id: prev.id }} transition="none" className="dossier__navlink">← {t.ui.prev}<span>{t.experiences[prev.id].role}</span></Link> : <span />}
-            <button type="button" className="btn" onClick={close}>{t.ui.backToOffice}</button>
-            {next ? <Link to={{ room: 'expedient', id: next.id }} transition="none" className="dossier__navlink dossier__navlink--next">{t.ui.next} →<span>{t.experiences[next.id].role}</span></Link> : <span />}
-          </nav>
-        </article>
+          <article className="dossier__right" ref={panel}>
+            <div className="dossier__body">
+              <Variant x={x} e={e} t={t} />
+              <section className="dossier__skills" aria-label={t.ui.skills}>
+                <h3 className="dossier__h">{t.ui.skills}</h3>
+                <ul>{e.competencies.map((c) => <li key={c}>{t.competencies[c]}</li>)}</ul>
+              </section>
+            </div>
+            <nav className="dossier__nav" aria-label={t.ui.files}>
+              {prev ? <Link to={{ room: 'expedient', id: prev.id }} transition="none" className="dossier__navlink">← {t.ui.prev}<span>{t.experiences[prev.id].role}</span></Link> : <span />}
+              <button type="button" className="btn" onClick={close}>{t.ui.backToOffice}</button>
+              {next ? <Link to={{ room: 'expedient', id: next.id }} transition="none" className="dossier__navlink dossier__navlink--next">{t.ui.next} →<span>{t.experiences[next.id].role}</span></Link> : <span />}
+            </nav>
+          </article>
+        </div>
+        {!reduced ? (
+          <div className="dossier__cover" aria-hidden="true">
+            <div className="dossier__cover-front">
+              <span className="dossier__label">
+                <span className="dossier__label-years">{yearsLabel(e, t.ui.present)}</span>
+                <span className="dossier__label-title">{x.narrativeTitle}</span>
+                <span className="dossier__label-role">{x.role}</span>
+              </span>
+              <span className="dossier__band" />
+            </div>
+            <div className="dossier__cover-back" />
+          </div>
+        ) : null}
       </div>
     </div>
   );

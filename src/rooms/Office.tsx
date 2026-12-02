@@ -11,6 +11,7 @@ import CompetencyMap from '../experiences/CompetencyMap';
 import Dossier from '../experiences/Dossier';
 import { useReveal } from '../hooks/useReveal';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
+import { arrival } from '../navigation/arrival';
 import './office.css';
 import '../experiences/dossier.css';
 
@@ -20,9 +21,9 @@ export default function Office() {
 
   const open = (id: ExperienceId, el: HTMLElement) => {
     if (prefersReducedMotion()) { navigate({ room: 'expedient', id }, { transition: 'none', keepScroll: true }); return; }
-    // La carpeta s'aixeca de la taula abans d'obrir-se
-    gsap.timeline({ onComplete: () => { navigate({ room: 'expedient', id }, { transition: 'none', keepScroll: true }); gsap.set(el, { clearProps: 'all' }); } })
-      .to(el, { y: -40, scale: 1.12, rotate: 0, duration: 0.35, ease: 'power2.out' });
+    // La carpeta s'aixeca de la taula; l'expedient obert surt d'aquest mateix lloc
+    gsap.timeline({ onComplete: () => { arrival.folderRect = el.getBoundingClientRect(); navigate({ room: 'expedient', id }, { transition: 'none', keepScroll: true }); gsap.set(el, { clearProps: 'all' }); } })
+      .to(el, { y: -18, scale: 1.05, duration: 0.25, ease: 'power2.out' });
   };
 
   return (

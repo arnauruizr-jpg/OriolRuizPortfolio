@@ -1,2 +1,2 @@
-/** Indica si s'ha arribat al rebedor travessant la porta (per encadenar l'animació). */
-export const arrival = { fromDoor: false };
+/** Estat efímer entre pantalles per encadenar animacions. */
+export const arrival: { fromDoor: boolean; folderRect: DOMRect | null } = { fromDoor: false, folderRect: null };
