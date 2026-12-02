@@ -137,7 +137,7 @@
 }
 .hero-book:hover .hero-book__tag, .hero-book:focus-visible .hero-book__tag { opacity: 1; transform: translate(-50%, 0); }
 .hero-books-cue {
-  position: absolute; z-index: 2; transform: translate(-50%, 12px); pointer-events: none; white-space: nowrap;
+  position: absolute; z-index: 2; transform: translate(-50%, 12px); white-space: nowrap; border: 0; cursor: pointer; min-height: 32px;
   background: rgba(250, 245, 234, 0.95); color: var(--charcoal); border-radius: 999px; padding: 0.35rem 0.85rem;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(40, 28, 14, 0.3);
   animation: cue-bob 1.8s ease-in-out infinite;
@@ -178,3 +178,5 @@
 }
 @media (max-aspect-ratio: 1/1) { .bedroom .room-hero .stage__frame { transform: translateX(-63%); } }
 @media (max-aspect-ratio: 1/1) { .hero-books-cue { transform: translate(-88%, 12px); } }
+@media (max-aspect-ratio: 1/1) { .hero-book { display: none; } }
+.intro__grid--solo { grid-template-columns: minmax(0, 46rem); justify-content: center; }

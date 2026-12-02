@@ -140,19 +140,15 @@ export default function Bedroom() {
             <span className="hero-book__tag" aria-hidden="true">{books[id].title}</span>
           </button>
         ))}
-        <span className="hero-books-cue" style={{ left: `${(hs.shelf.x + hs.shelf.w / 2) / 16}%`, top: `${(hs.shelf.y + hs.shelf.h) / 10}%` }} aria-hidden="true">{t.ui.openBook} ↑</span>
+        <button type="button" className="hero-books-cue" style={{ left: `${(hs.shelf.x + hs.shelf.w / 2) / 16}%`, top: `${(hs.shelf.y + hs.shelf.h) / 10}%` }} onClick={() => scrollTo('formacio')}>{t.ui.shelfTitle} ↓</button>
         <Hotspot {...hs.notebook} label={t.ui.values} onActivate={() => scrollTo('valors')} />
       </RoomHero>
 
       <section className="section intro" aria-labelledby="qui-soc">
-        <div className="wrap intro__grid">
-          <figure className="intro__portrait reveal">
-            {PORTRAIT ? (
-              <img src={BASE + PORTRAIT} alt="Oriol Ruiz" loading="lazy" />
-            ) : (
-              <div className="intro__arch" aria-hidden="true"><span>O</span></div>
-            )}
-          </figure>
+        <div className={`wrap intro__grid${PORTRAIT ? '' : ' intro__grid--solo'}`}>
+          {PORTRAIT ? (
+            <figure className="intro__portrait reveal"><img src={BASE + PORTRAIT} alt="Oriol Ruiz" loading="lazy" /></figure>
+          ) : null}
           <div className="intro__text reveal">
             <p className="eyebrow">{t.ui.whoIAm}</p>
             <h2 id="qui-soc" className="h2">Oriol Ruiz</h2>
