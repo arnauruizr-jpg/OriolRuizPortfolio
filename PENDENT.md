@@ -6,6 +6,7 @@
 - [ ] Retrat professional i fotografies personals autoritzades
 - [ ] Funcions concretes addicionals al Programa Nexes (i context oficial del programa, de la Diputació de Barcelona)
 - [ ] Funcions addicionals publicables de la feina a La Masia
+- [ ] Expedients: els camps «Àmbit» i «Amb qui» (field/people a ca.ts i es.ts) s'han redactat a partir dels textos confirmats. L'Oriol els ha de validar. Per explicar més cada feina calen funcions concretes, horaris o exemples reals de cada etapa
 - [ ] Aficions del jardí: ara hi ha futbol, muntanya, família i cuina (indicades per l'Arnau, textos breus provisionals a src/content/shared.ts). L'Oriol les ha de revisar i completar
 - [ ] Currículum en PDF autoritzat per publicar
 - [ ] Correu i altres canals de contacte autoritzats

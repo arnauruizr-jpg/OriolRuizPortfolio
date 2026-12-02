@@ -35,6 +35,9 @@ export interface ExperienceText {
   programme?: string;
   /** Lloc de treball concret, si és diferent de l'organització. */
   workplace?: string;
+  /** Àmbit i amb qui es treballava (derivat dels textos confirmats). */
+  field: string;
+  people: string;
   stage: string; // etapa narrativa (2017: Els primers passos...)
   context: string[];
   learnings: string[];

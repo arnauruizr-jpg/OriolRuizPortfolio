@@ -21,15 +21,15 @@
   --ochre: #c9a46a;
   --sun: #f2d9a6;
 
-  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --serif: 'Fraunces Variable', Fraunces, Georgia, 'Times New Roman', serif;
   --sans: 'Manrope Variable', Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
   --step-2: clamp(1.6rem, 1.35rem + 1vw, 2.2rem);
-  --step-3: clamp(2.1rem, 1.6rem + 2vw, 3.4rem);
-  --step-4: clamp(2.8rem, 1.9rem + 3.6vw, 5.4rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.7vw, 3rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3vw, 4.6rem);
 
   --measure: 64ch;
   --radius: 2px;
@@ -55,7 +55,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 520; line-height: 1.12; margin: 0; letter-spacing: -0.015em; font-optical-sizing: auto; }
 p { margin: 0 0 1em; }
 ::selection { background: var(--ochre); color: var(--charcoal); }
 

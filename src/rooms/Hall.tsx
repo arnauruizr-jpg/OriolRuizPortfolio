@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useRouter } from '../navigation/router';
 import { arrival } from '../navigation/arrival';
 import { href } from '../utils/routes';
-import { HALL_DOORS } from '../art/hotspots';
+import { HALL_DOORS, hallDoorPath } from '../art/hotspots';
 import { BASE } from '../utils/routes';
 import { useParallax } from '../hooks/useParallax';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
@@ -23,11 +23,10 @@ function box(door: Door) {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const poly = pts.map(([x, y]) => `${(((x - x0) / (x1 - x0)) * 100).toFixed(2)}% ${(((y - y0) / (y1 - y0)) * 100).toFixed(2)}%`).join(', ');
   return {
-    style: { left: `${x0 / 16}%`, top: `${(y0 - 6) / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
+    style: { left: `${x0 / 16}%`, top: `${y0 / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, clipPath: `polygon(${poly})` },
     cx: ((x0 + x1) / 2 / 1600) * 100,
     cy: ((y0 + y1) / 2 / 1000) * 100,
     labelPos: { left: `${((x0 + x1) / 2) / 16}%`, top: `${(y0 - 6) / 10}%` },
-    glow: { left: `${x0 / 16}%`, top: `${y0 / 10}%`, width: `${(x1 - x0) / 16}%`, height: `${(y1 - y0) / 10}%`, borderRadius: `50% 50% 0 0 / ${(((x1 - x0) / 2 / (y1 - y0)) * 100).toFixed(1)}% ${(((x1 - x0) / 2 / (y1 - y0)) * 100).toFixed(1)}% 0 0` },
   };
 }
 
@@ -71,11 +70,32 @@ export default function Hall() {
           <div className="hall-motes" aria-hidden="true">
             {MOTES.map((m, i) => <span key={i} style={{ left: `${m[0]}%`, top: `${m[1]}%`, animationDelay: `${m[2]}s`, animationDuration: `${m[3]}s` }} />)}
           </div>
-          {ORDER.map((door, i) => (
-            <span key={door} className={`hall-glow-door hall-glow-door--${door}`} data-on={active === door} style={{ ...box(door).glow, animationDelay: `${i * 0.8}s` }} aria-hidden="true">
-              <span className="hall-glow-door__floor" />
-            </span>
-          ))}
+          <svg className="hall-glows" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="hall-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+              <filter id="hall-blur-s" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3" /></filter>
+              <radialGradient id="hall-fill" cx="50%" cy="72%" r="65%">
+                <stop offset="0" stopColor="#ffecbe" stopOpacity="0.42" />
+                <stop offset="1" stopColor="#ffecbe" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="hall-floor"><stop offset="0" stopColor="#ffe29a" stopOpacity="0.8" /><stop offset="1" stopColor="#ffe29a" stopOpacity="0" /></radialGradient>
+            </defs>
+            {ORDER.map((door, i) => {
+              const d = hallDoorPath(HALL_DOORS[door]);
+              const o = hallDoorPath(HALL_DOORS[door], false);
+              const xs = HALL_DOORS[door].map((p) => p[0]);
+              const x0 = Math.min(...xs), x1 = Math.max(...xs);
+              return (
+                <g key={door} className={`hall-glow-door hall-glow-door--${door}`} data-on={active === door} style={{ animationDelay: `${i * 0.8}s` }}>
+                  <ellipse className="hall-glow-door__floor" cx={(x0 + x1) / 2} cy={822} rx={(x1 - x0) * 0.62} ry={34} fill="url(#hall-floor)" />
+                  <path className="hall-glow-door__fill" d={d} fill="url(#hall-fill)" />
+                  <path className="hall-glow-door__halo" d={o} fill="none" stroke="#ffd27e" strokeWidth="16" filter="url(#hall-blur)" />
+                  <path className="hall-glow-door__soft" d={o} fill="none" stroke="#ffe3a6" strokeWidth="5" filter="url(#hall-blur-s)" />
+                  <path className="hall-glow-door__line" d={o} fill="none" stroke="#fff1cc" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                </g>
+              );
+            })}
+          </svg>
           {ORDER.map((door) => {
             const b = box(door);
             return (

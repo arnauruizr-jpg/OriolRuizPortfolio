@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useRouter } from '../navigation/router';
 import { arrival } from '../navigation/arrival';
-import { href } from '../utils/routes';
 import { useParallax } from '../hooks/useParallax';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
 import { BASE } from '../utils/routes';
@@ -11,7 +10,7 @@ import './exterior.css';
 const img = (n: string) => `${BASE}assets/exterior/${n}.webp`;
 
 export default function Exterior() {
-  const { t, lang, navigate } = useRouter();
+  const { t, navigate } = useRouter();
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
@@ -38,7 +37,7 @@ export default function Exterior() {
     tl.current = gsap
       .timeline({ onComplete: goHall, defaults: { overwrite: 'auto' } })
       // el text i l'indicador s'aparten
-      .to(q('.exterior-copy, .door-cue, .door-halo'), { opacity: 0, duration: 0.45, ease: 'power1.out' }, 0)
+      .to(q('.door-cue, .door-halo'), { opacity: 0, duration: 0.45, ease: 'power1.out' }, 0)
       // el pany cedeix: un petit joc de les fulles
       .to(L, { rotateY: 6, duration: 0.18, ease: 'power2.out' }, 0.05)
       .to(R, { rotateY: -6, duration: 0.18, ease: 'power2.out' }, 0.08)
@@ -87,6 +86,7 @@ export default function Exterior() {
   return (
     <div className="exterior">
       <h1 className="visually-hidden">Oriol Ruiz — {t.exterior.discipline}</h1>
+      <p className="visually-hidden">{t.exterior.tagline}</p>
       <div className="stage" ref={stageRef}>
         <div className="stage__frame" ref={frameRef}>
           <div className="layer layer--house" data-depth="0.5">
@@ -105,6 +105,11 @@ export default function Exterior() {
               <span className="door-leaf door-leaf--l"><img src={img('door-l')} alt="" /></span>
               <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
             </button>
+            {/* Rajola amb el nom de la casa, com a les masies */}
+            <span className="house-tile" aria-hidden="true">
+              <span className="house-tile__small">Ca l'</span>
+              <span className="house-tile__name">Oriol</span>
+            </span>
             <span className="door-cue" aria-hidden="true">
               <span className="door-cue__text">{t.exterior.knock}</span>
               <span className="door-cue__arrow" />
@@ -114,25 +119,6 @@ export default function Exterior() {
         <div className="exterior-vignette" aria-hidden="true" />
         <div className="threshold-glow" aria-hidden="true" />
 
-        <div className="exterior-copy exterior-copy--top">
-          <p className="exterior-name" aria-hidden="true">Oriol Ruiz</p>
-          <p className="exterior-discipline">{t.exterior.discipline}</p>
-          <p className="exterior-tagline">{t.exterior.tagline}</p>
-        </div>
-        <div className="exterior-copy exterior-copy--bottom">
-          <div className="exterior-actions">
-            <button type="button" className="btn btn--solid" onClick={enter} disabled={entering}>
-              {t.exterior.enter}
-            </button>
-            <a
-              className="exterior-skip"
-              href={href(lang, { room: 'casa' })}
-              onClick={(e) => { e.preventDefault(); navigate({ room: 'casa' }); }}
-            >
-              {t.exterior.skip}
-            </a>
-          </div>
-        </div>
         {entering ? (
           <button type="button" className="skip-anim" onClick={skip}>{t.ui.skipAnimation}</button>
         ) : null}

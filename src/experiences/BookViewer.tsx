@@ -4,10 +4,17 @@ import { useRouter } from '../navigation/router';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
 import './book-viewer.css';
 
-export interface Page { kind: 'title' | 'text' | 'quote' | 'chapter'; eyebrow?: string; title?: string; body?: string[]; note?: string }
+export interface PageItem { n?: string; title: string; text?: string; page?: number }
+export interface Page {
+  kind: 'title' | 'text' | 'quote' | 'chapter' | 'image' | 'contents' | 'end';
+  eyebrow?: string; title?: string; body?: string[]; note?: string;
+  img?: string; caption?: string; items?: PageItem[];
+  /** Botó final (p. ex. anar al despatx). */
+  action?: ReactNode;
+}
 export interface ShelfBook { id: string; title: string; subtitle: string; tone: 'red' | 'green' | 'cream'; pages: Page[] }
 
-function PageView({ p, n }: { p?: Page; n: number }) {
+function PageView({ p, n, onJump }: { p?: Page; n: number; onJump: (page: number) => void }) {
   if (!p) return <div className="bv-page bv-page--blank" />;
   let inner: ReactNode;
   if (p.kind === 'title') inner = (
@@ -18,22 +25,53 @@ function PageView({ p, n }: { p?: Page; n: number }) {
       {p.note ? <p className="bv-note">{p.note}</p> : null}
     </div>
   );
-  else if (p.kind === 'quote') inner = <blockquote className="bv-quote"><p>«{p.body?.[0]}»</p><footer>— Oriol Ruiz</footer></blockquote>;
+  else if (p.kind === 'quote') inner = <blockquote className="bv-quote"><span className="bv-orn" aria-hidden="true">❧</span><p>«{p.body?.[0]}»</p><footer>— Oriol Ruiz</footer></blockquote>;
+  else if (p.kind === 'image') inner = (
+    <figure className="bv-plate">
+      <span className="bv-plate__frame"><img src={p.img} alt="" loading="lazy" decoding="async" /></span>
+      {p.caption ? <figcaption>{p.caption}</figcaption> : null}
+    </figure>
+  );
+  else if (p.kind === 'contents') inner = (
+    <nav className="bv-contents" aria-label={p.title}>
+      <h3>{p.title}</h3>
+      <ol>
+        {p.items?.map((it) => (
+          <li key={it.title}>
+            <button type="button" onClick={() => it.page && onJump(it.page)}>
+              <span className="bv-contents__n">{it.n}</span>
+              <span className="bv-contents__t">{it.title}{it.text ? <small>{it.text}</small> : null}</span>
+              <span className="bv-contents__dots" aria-hidden="true" />
+              <span className="bv-contents__p">{it.page}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
   else inner = (
-    <div className="bv-text">
+    <div className={`bv-text${p.kind === 'end' ? ' bv-text--end' : ''}`}>
+      {p.img ? <img className="bv-vignette" src={p.img} alt="" loading="lazy" decoding="async" /> : null}
       {p.eyebrow ? <p className="bv-eyebrow">{p.eyebrow}</p> : null}
       {p.title ? <h4>{p.title}</h4> : null}
-      {p.body?.map((t, i) => <p key={i} className={i === 0 && p.kind === 'chapter' ? 'bv-drop' : undefined}>{t}</p>)}
+      {p.body?.map((t, i) => <p key={i} className={i === 0 && p.kind === 'chapter' && !p.items ? 'bv-drop' : undefined}>{t}</p>)}
+      {p.items ? (
+        <dl className="bv-items">
+          {p.items.map((it) => <div key={it.title || it.text}>{it.title ? <dt>{it.n ? <span>{it.n}</span> : null}{it.title}</dt> : null}{it.text ? <dd>{it.text}</dd> : null}</div>)}
+        </dl>
+      ) : null}
+      {p.action ? <div className="bv-action">{p.action}</div> : null}
     </div>
   );
-  return <div className="bv-page">{inner}<span className="bv-folio" aria-hidden="true">{n}</span></div>;
+  return <div className={`bv-page bv-page--${p.kind}`}>{inner}<span className="bv-folio" aria-hidden="true">{n}</span></div>;
 }
 
 /** Llibre obert a pantalla completa: la coberta gira i es passen els fulls. */
-export default function BookViewer({ book, onClose }: { book: ShelfBook; onClose: () => void }) {
+export default function BookViewer({ book, onClose, startPage = 0 }: { book: ShelfBook; onClose: () => void; startPage?: number }) {
   const { t } = useRouter();
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed');
   const [spread, setSpread] = useState(0);
+  const started = useRef(false);
   const [turn, setTurn] = useState<'' | 'next' | 'prev'>('');
   const [single, setSingle] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -44,6 +82,7 @@ export default function BookViewer({ book, onClose }: { book: ShelfBook; onClose
     const mq = window.matchMedia('(max-width: 820px)');
     const f = () => setSingle(mq.matches);
     f(); mq.addEventListener('change', f);
+    if (!started.current && startPage) { started.current = true; setSpread(Math.floor(startPage / (mq.matches ? 1 : 2))); }
     const id = window.setTimeout(() => setPhase('open'), prefersReducedMotion() ? 0 : 450);
     closeRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
@@ -74,16 +113,25 @@ export default function BookViewer({ book, onClose }: { book: ShelfBook; onClose
     return () => window.removeEventListener('keydown', k);
   });
 
-  const a = spread * per;
+  /** Salta a una pàgina (número de foli, començant per 1). */
+  const jump = (folio: number) => {
+    const n = Math.floor((folio - 1) / per);
+    if (n === spread || turn) return;
+    if (prefersReducedMotion()) { setSpread(n); return; }
+    setTurn(n > spread ? 'next' : 'prev');
+    window.setTimeout(() => setSpread(n), 380);
+    window.setTimeout(() => setTurn(''), 760);
+  };
+  const a = Math.min(spread, total - 1) * per;
   return createPortal(
     <div className={`bv bv--${book.tone}`} data-phase={phase} data-turn={turn || undefined} role="dialog" aria-modal="true" aria-label={book.title}>
       <div className="bv-backdrop" onClick={close} />
       <div className="bv-stage">
         <div className="bv-book" data-single={single || undefined}>
           <div className="bv-spread">
-            {single ? <PageView p={book.pages[a]} n={a + 1} /> : (<>
-              <PageView p={book.pages[a]} n={a + 1} />
-              <PageView p={book.pages[a + 1]} n={a + 2} />
+            {single ? <PageView p={book.pages[a]} n={a + 1} onJump={jump} /> : (<>
+              <PageView p={book.pages[a]} n={a + 1} onJump={jump} />
+              <PageView p={book.pages[a + 1]} n={a + 2} onJump={jump} />
             </>)}
             <div className="bv-leaf" aria-hidden="true" />
           </div>

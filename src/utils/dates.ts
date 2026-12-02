@@ -27,3 +27,13 @@ export function nowYM(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
+
+/** Durada d'una etapa tancada, comptant els mesos inclosos ("6 anys i 4 mesos"). */
+export function durationLabel(e: ExperienceMeta, u: Record<string, string>): string | null {
+  if (!e.end) return null;
+  const n = monthIndex(e.end, 2000) - monthIndex(e.start, 2000) + 1;
+  const y = Math.floor(n / 12), m = n % 12;
+  const ys = y ? `${y} ${y === 1 ? u.year : u.years}` : '';
+  const ms = m ? `${m} ${m === 1 ? u.month : u.months}` : '';
+  return ys && ms ? `${ys} ${u.and} ${ms}` : ys || ms;
+}

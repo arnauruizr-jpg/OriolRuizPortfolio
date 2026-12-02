@@ -81,25 +81,20 @@
 }
 
 /* ---------- Portes vives: llum que respira, raig a terra i etiqueta clara ---------- */
-.hall-glow-door {
-  position: absolute; pointer-events: none; z-index: 1; opacity: 0.85;
-  box-shadow: 0 0 0 2px rgba(255, 224, 160, 0.55), 0 0 30px 6px rgba(255, 210, 130, 0.35);
-  animation: hall-breathe 3.2s ease-in-out infinite; transition: box-shadow 0.4s, opacity 0.4s;
-}
-@keyframes hall-breathe {
-  0%, 100% { box-shadow: 0 0 0 1.5px rgba(255, 224, 160, 0.5), 0 0 20px 4px rgba(255, 210, 130, 0.25); }
-  50% { box-shadow: 0 0 0 2px rgba(255, 228, 168, 0.8), 0 0 44px 12px rgba(255, 210, 130, 0.45); }
-}
-.hall-glow-door[data-on='true'] {
-  animation: none; opacity: 1;
-  box-shadow: 0 0 0 3px rgba(255, 232, 176, 1), 0 0 70px 22px rgba(255, 212, 130, 0.65), inset 0 0 60px rgba(255, 226, 160, 0.45);
-  background: radial-gradient(ellipse at 50% 70%, rgba(255, 236, 190, 0.28), rgba(255, 236, 190, 0) 70%);
-}
-.hall-glow-door__floor {
-  position: absolute; left: -12%; right: -12%; bottom: -9%; height: 12%;
-  background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(255, 226, 150, 0.75), rgba(255, 226, 150, 0) 70%);
-  mix-blend-mode: screen; opacity: 0.5; transition: opacity 0.4s;
-}
+.hall-glows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.hall-glow-door { transform-box: fill-box; transform-origin: 50% 100%; animation: hall-breathe 3.2s ease-in-out infinite; transition: opacity 0.4s; }
+.hall-glow-door path, .hall-glow-door ellipse { transition: opacity 0.45s var(--ease-out); }
+.hall-glow-door__fill { opacity: 0; }
+.hall-glow-door__halo { opacity: 0.55; }
+.hall-glow-door__soft { opacity: 0.6; }
+.hall-glow-door__line { opacity: 0.55; }
+.hall-glow-door__floor { opacity: 0.35; mix-blend-mode: screen; }
+@keyframes hall-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.hall-glow-door[data-on='true'] { animation: none; opacity: 1; }
+.hall-glow-door[data-on='true'] .hall-glow-door__fill { opacity: 1; }
+.hall-glow-door[data-on='true'] .hall-glow-door__halo { opacity: 1; stroke-width: 26; }
+.hall-glow-door[data-on='true'] .hall-glow-door__soft,
+.hall-glow-door[data-on='true'] .hall-glow-door__line,
 .hall-glow-door[data-on='true'] .hall-glow-door__floor { opacity: 1; }
 .hall-door { z-index: 2; }
 .hall-door:hover, .hall-door:focus-visible { background: transparent; box-shadow: none; }
