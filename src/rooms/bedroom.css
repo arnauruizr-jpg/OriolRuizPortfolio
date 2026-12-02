@@ -108,3 +108,73 @@
 .closing .quote p { margin: 0 0 1rem; }
 .closing .quote footer { font-family: var(--sans); font-style: normal; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
 .closing__next { display: grid; gap: 1.25rem; justify-items: start; max-width: 46ch; color: var(--stone-light); }
+
+/* ---------- Focus de llum sobre els llibres de la il·lustració ---------- */
+.bed-spot, .bed-beam { position: absolute; pointer-events: none; z-index: 1; }
+.bed-spot {
+  inset: 0; mix-blend-mode: multiply;
+  background: radial-gradient(ellipse 9% 14% at 88.5% 30%, rgba(255, 255, 255, 1) 0, rgba(255, 255, 255, 1) 55%, rgba(120, 90, 60, 0.55) 100%);
+  opacity: 0.55; animation: bed-spot 4s ease-in-out infinite alternate;
+}
+.bed-beam {
+  left: 70%; top: 0; width: 30%; height: 48%; mix-blend-mode: screen;
+  background: linear-gradient(200deg, rgba(255, 236, 180, 0) 20%, rgba(255, 232, 170, 0.35) 55%, rgba(255, 236, 180, 0) 85%);
+  clip-path: polygon(30% 0, 55% 0, 100% 100%, 45% 100%);
+  filter: blur(6px); animation: bed-spot 4s ease-in-out infinite alternate;
+}
+@keyframes bed-spot { from { opacity: 0.45; } to { opacity: 0.75; } }
+.hero-book {
+  position: absolute; z-index: 2; border: 0; padding: 0; cursor: pointer; background: transparent; border-radius: 3px;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s, background 0.35s;
+  animation: hero-book 2.6s ease-in-out infinite;
+}
+.hero-book--arrels { animation-delay: 0.3s; } .hero-book--formacio { animation-delay: 0.6s; }
+@keyframes hero-book { 0%, 100% { box-shadow: 0 0 0 1px rgba(255, 230, 170, 0.35), 0 0 10px rgba(255, 220, 150, 0.2); } 50% { box-shadow: 0 0 0 2px rgba(255, 234, 180, 0.9), 0 0 26px rgba(255, 220, 150, 0.6); } }
+.hero-book:hover, .hero-book:focus-visible { animation: none; transform: translateY(-6%); background: rgba(255, 240, 200, 0.18); box-shadow: 0 0 0 2px #fff3d0, 0 0 34px rgba(255, 220, 150, 0.9); outline: none; }
+.hero-book__tag {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 6px); white-space: nowrap; opacity: 0; pointer-events: none;
+  background: var(--charcoal); color: var(--lime); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; transition: opacity 0.3s, transform 0.3s;
+}
+.hero-book:hover .hero-book__tag, .hero-book:focus-visible .hero-book__tag { opacity: 1; transform: translate(-50%, 0); }
+.hero-books-cue {
+  position: absolute; z-index: 2; transform: translate(-50%, 12px); pointer-events: none; white-space: nowrap;
+  background: rgba(250, 245, 234, 0.95); color: var(--charcoal); border-radius: 999px; padding: 0.35rem 0.85rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(40, 28, 14, 0.3);
+  animation: cue-bob 1.8s ease-in-out infinite;
+}
+@keyframes cue-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { .bed-spot, .bed-beam, .hero-book, .hero-books-cue { animation: none; } }
+
+/* ---------- Prestatgeria gran (secció) ---------- */
+.shelf3d { max-width: 54rem; margin: 0 auto; }
+.shelf3d__row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1.2rem, 4vw, 3rem); perspective: 1600px; padding: 2rem 1rem 0; }
+.shelf3d__book {
+  --leather: #7b2e22; --gold: #e6c47a; --ink: #f3dfb0;
+  position: relative; width: clamp(9rem, 22vw, 13rem); aspect-ratio: 1 / 1.42; border: 0; padding: 0; cursor: pointer; background: none;
+  transform-style: preserve-3d; transform: rotateY(-22deg) rotateX(4deg); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shelf3d__book--green { --leather: #55663a; --gold: #e9d08c; --ink: #f4e6bd; }
+.shelf3d__book--cream { --leather: #e4d6b4; --gold: #8a5a2a; --ink: #4a3218; }
+.shelf3d__book:hover, .shelf3d__book:focus-visible { transform: rotateY(-6deg) rotateX(2deg) translateY(-18px) translateZ(30px); outline: none; }
+.shelf3d__book:focus-visible .shelf3d__cover { box-shadow: 0 0 0 3px var(--sun), 18px 26px 40px rgba(0,0,0,0.35); }
+.shelf3d__cover {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0.5rem; text-align: center; padding: 1rem; color: var(--ink);
+  border-radius: 3px 8px 8px 3px; transform: translateZ(14px);
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.16), transparent 60%), linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0) 9%), var(--leather);
+  box-shadow: 18px 26px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0,0,0,0.25);
+}
+.shelf3d__frame { position: absolute; inset: 8%; border: 1.5px solid var(--gold); border-radius: 3px; opacity: 0.8; }
+.shelf3d__num { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+.shelf3d__title { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.08; max-width: 9ch; }
+.shelf3d__sub { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+.shelf3d__spine { position: absolute; top: 0; bottom: 0; left: 0; width: 28px; transform-origin: 0 50%; transform: rotateY(90deg) translateX(-14px); background: var(--leather); filter: brightness(0.7); }
+.shelf3d__pages { position: absolute; top: 3%; bottom: 3%; right: 0; width: 26px; transform-origin: 100% 50%; transform: rotateY(90deg) translateX(13px) translateZ(0); background: repeating-linear-gradient(90deg, #f3ead3 0 2px, #ddd0b0 2px 3px); }
+.shelf3d__board { height: 22px; margin-top: -4px; background: linear-gradient(#9a6a3c, #6e4524); border-radius: 3px; box-shadow: 0 14px 24px rgba(48, 30, 14, 0.3); }
+@media (max-width: 640px) {
+  .shelf3d__row { gap: 0.8rem; }
+  .shelf3d__book { width: 30vw; }
+  .shelf3d__title { font-size: 0.95rem; }
+  .shelf3d__sub { display: none; }
+}
+@media (max-aspect-ratio: 1/1) { .bedroom .room-hero .stage__frame { transform: translateX(-63%); } }
+@media (max-aspect-ratio: 1/1) { .hero-books-cue { transform: translate(-88%, 12px); } }

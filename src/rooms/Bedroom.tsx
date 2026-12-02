@@ -1,9 +1,10 @@
-import { useId, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { BOOKS, PORTRAIT, VALUES } from '../content';
-import type { BookId, ValueId } from '../content';
+import type { ValueId } from '../content';
 import { useRouter } from '../navigation/router';
 import RoomHero from '../components/RoomHero';
 import Hotspot from '../components/Hotspot';
+import BookViewer, { type ShelfBook } from '../experiences/BookViewer';
 import Link from '../components/Link';
 import { BEDROOM_HOTSPOTS } from '../art/hotspots';
 import { useReveal } from '../hooks/useReveal';
@@ -12,52 +13,62 @@ import './bedroom.css';
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-/** Prestatgeria interactiva: cada llibre és una etapa acadèmica. */
-function Shelf({ openBook, setOpenBook }: { openBook: BookId | null; setOpenBook: (b: BookId | null) => void }) {
+type ShelfId = 'quisoc' | 'arrels' | 'formacio';
+const SHELF_IDS: ShelfId[] = ['quisoc', 'arrels', 'formacio'];
+/** Posició de cada llibre pintat a la prestatgeria (marc 1600×1000). */
+const HERO_BOOKS: Record<ShelfId, { x: number; w: number }> = { quisoc: { x: 1354, w: 46 }, arrels: { x: 1400, w: 44 }, formacio: { x: 1444, w: 48 } };
+
+function useShelfBooks(): Record<ShelfId, ShelfBook> {
   const { t } = useRouter();
-  const panelId = useId();
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const back = () => {
-    const b = openBook;
-    setOpenBook(null);
-    if (b) requestAnimationFrame(() => refs.current[b]?.focus());
-  };
+  return useMemo(() => ({
+    quisoc: {
+      id: 'quisoc', tone: 'red', title: t.ui.whoIAm, subtitle: t.ui.whoIAmSub,
+      pages: [
+        { kind: 'title', eyebrow: 'I', title: t.ui.whoIAm, note: t.exterior.tagline },
+        { kind: 'chapter', eyebrow: t.ui.whoIAmSub, title: 'Oriol Ruiz', body: [t.about.intro[0]] },
+        { kind: 'text', body: [t.about.intro[1]] },
+        { kind: 'quote', body: [t.about.closing] },
+      ],
+    },
+    arrels: {
+      id: 'arrels', tone: 'green', title: t.ui.roots, subtitle: t.ui.rootsSub,
+      pages: [
+        { kind: 'title', eyebrow: 'II', title: t.ui.roots },
+        { kind: 'chapter', eyebrow: t.ui.rootsSub, body: [t.about.roots[0]] },
+        { kind: 'text', body: t.about.roots.slice(1) },
+        { kind: 'text', eyebrow: t.ui.values, title: VALUES.map((v) => t.values[v].name).join(' · '), body: [t.ui.valuesHint] },
+      ],
+    },
+    formacio: {
+      id: 'formacio', tone: 'cream', title: t.ui.shelf, subtitle: t.ui.studiesSub,
+      pages: [
+        { kind: 'title', eyebrow: 'III', title: t.ui.myStudies },
+        ...BOOKS.map((b) => ({ kind: 'chapter' as const, eyebrow: t.ui.education, title: t.books[b].title, body: t.books[b].body })),
+      ],
+    },
+  }), [t]);
+}
+
+/** Prestatgeria gran: tres llibres drets que s'obren a pantalla completa. */
+function Shelf3D({ books, onOpen }: { books: Record<ShelfId, ShelfBook>; onOpen: (id: ShelfId) => void }) {
+  const { t } = useRouter();
   return (
-    <div className="shelf" data-open={openBook ?? undefined}>
-      <div className="shelf__unit">
-        <div className="shelf__books">
-          {BOOKS.map((b, i) => (
-            <button
-              key={b}
-              ref={(el) => { refs.current[b] = el; }}
-              type="button"
-              className={`book book--${b}`}
-              aria-expanded={openBook === b}
-              aria-controls={panelId}
-              onClick={() => setOpenBook(openBook === b ? null : b)}
-            >
-              <span className="book__num">0{i + 1}</span>
-              <span className="book__spine">{t.books[b].spine}</span>
-            </button>
-          ))}
-          <span className="book-deco book-deco--a" aria-hidden="true" />
-          <span className="book-deco book-deco--b" aria-hidden="true" />
-          <span className="book-deco book-deco--lean" aria-hidden="true" />
-        </div>
-        <div className="shelf__board" aria-hidden="true" />
+    <div className="shelf3d">
+      <div className="shelf3d__row">
+        {SHELF_IDS.map((id, i) => (
+          <button key={id} type="button" className={`shelf3d__book shelf3d__book--${books[id].tone}`} onClick={() => onOpen(id)} aria-label={`${t.ui.openBook}: ${books[id].title}`}>
+            <span className="shelf3d__spine" aria-hidden="true" />
+            <span className="shelf3d__cover" aria-hidden="true">
+              <span className="shelf3d__frame" />
+              <span className="shelf3d__num">{['I', 'II', 'III'][i]}</span>
+              <span className="shelf3d__title">{books[id].title}</span>
+              <span className="shelf3d__sub">{books[id].subtitle}</span>
+            </span>
+            <span className="shelf3d__pages" aria-hidden="true" />
+          </button>
+        ))}
       </div>
-      <div id={panelId} className="book-page" role="region" aria-live="polite" aria-label={openBook ? t.books[openBook].title : t.ui.shelfHint}>
-        {openBook ? (
-          <div className={`book-page__inner book-page__inner--${openBook}`} key={openBook}>
-            <p className="eyebrow">0{BOOKS.indexOf(openBook) + 1} · {t.ui.education}</p>
-            <h3 className="h3">{t.books[openBook].title}</h3>
-            {t.books[openBook].body.map((p, i) => <p key={i}>{p}</p>)}
-            <button type="button" className="btn" onClick={back}>{t.ui.backToShelf}</button>
-          </div>
-        ) : (
-          <p className="book-page__hint">{t.ui.shelfHint}</p>
-        )}
-      </div>
+      <div className="shelf3d__board" aria-hidden="true" />
     </div>
   );
 }
@@ -110,15 +121,26 @@ function ValuesNotebook({ page, setPage }: { page: number; setPage: (n: number) 
 
 export default function Bedroom() {
   const { t } = useRouter();
-  const [openBook, setOpenBook] = useState<BookId | null>(null);
   const [page, setPage] = useState(0);
+  const books = useShelfBooks();
+  const [reading, setReading] = useState<ShelfId | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const openBookId = (id: ShelfId) => { opener.current = document.activeElement as HTMLElement; setReading(id); };
+  const closeBook = () => { setReading(null); requestAnimationFrame(() => opener.current?.focus()); };
   useReveal([t]);
   const hs = BEDROOM_HOTSPOTS;
 
   return (
     <div className="bedroom">
       <RoomHero art={<img src={`${BASE}assets/rooms/bedroom.webp`} alt="" decoding="async" fetchPriority="high" />} eyebrow={t.rooms.habitacio.subtitle} title={t.rooms.habitacio.name} hint={t.rooms.habitacio.teaser}>
-        <Hotspot {...hs.shelf} label={t.ui.shelf} onActivate={() => scrollTo('formacio')} />
+        <div className="bed-spot" aria-hidden="true" />
+        <div className="bed-beam" aria-hidden="true" />
+        {SHELF_IDS.map((id) => (
+          <button key={id} type="button" className={`hero-book hero-book--${id}`} style={{ left: `${HERO_BOOKS[id].x / 16}%`, top: `${hs.shelf.y / 10}%`, width: `${HERO_BOOKS[id].w / 16}%`, height: `${hs.shelf.h / 10}%` }} onClick={() => openBookId(id)} aria-label={`${t.ui.openBook}: ${books[id].title}`}>
+            <span className="hero-book__tag" aria-hidden="true">{books[id].title}</span>
+          </button>
+        ))}
+        <span className="hero-books-cue" style={{ left: `${(hs.shelf.x + hs.shelf.w / 2) / 16}%`, top: `${(hs.shelf.y + hs.shelf.h) / 10}%` }} aria-hidden="true">{t.ui.openBook} ↑</span>
         <Hotspot {...hs.notebook} label={t.ui.values} onActivate={() => scrollTo('valors')} />
       </RoomHero>
 
@@ -140,21 +162,13 @@ export default function Bedroom() {
         </div>
       </section>
 
-      <section className="section section--stone roots" aria-labelledby="arrels">
-        <div className="wrap roots__grid">
-          <h2 id="arrels" className="h2 reveal">{t.ui.roots}</h2>
-          <div className="roots__text prose reveal">
-            {t.about.roots.map((p, i) => <p key={i} className={i === 0 ? 'dropcap' : undefined}>{p}</p>)}
-          </div>
-        </div>
-      </section>
-
       <section id="formacio" className="section shelf-section" aria-labelledby="formacio-h">
         <div className="section-head reveal">
-          <span className="eyebrow">{t.ui.education}</span>
-          <h2 id="formacio-h" className="h2">{t.ui.shelf}</h2>
+          <span className="eyebrow">{t.ui.whoIAm}</span>
+          <h2 id="formacio-h" className="h2">{t.ui.shelfTitle}</h2>
+          <p>{t.ui.shelfIntro}</p>
         </div>
-        <div className="wrap reveal"><Shelf openBook={openBook} setOpenBook={setOpenBook} /></div>
+        <div className="wrap reveal"><Shelf3D books={books} onOpen={openBookId} /></div>
       </section>
 
       <section id="valors" className="section values-section" aria-labelledby="valors-h">
@@ -175,6 +189,7 @@ export default function Bedroom() {
           </div>
         </div>
       </section>
+      {reading ? <BookViewer book={books[reading]} onClose={closeBook} /> : null}
     </div>
   );
 }
