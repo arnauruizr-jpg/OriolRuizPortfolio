@@ -6,10 +6,10 @@ import { yearsLabel } from '../utils/dates';
 
 /** Posició de cada carpeta damunt la taula (en % del marc 1600×1000) i inclinació. */
 const LAYOUT: Record<ExperienceId, { left: number; top: number; w: number; rot: number }> = {
-  esplai: { left: 11.4, top: 82, w: 20.6, rot: -4 },
-  menjador: { left: 32.7, top: 81.5, w: 17, rot: 0 },
-  nexes: { left: 52.8, top: 80.5, w: 18, rot: 1 },
-  masia: { left: 69.9, top: 79.5, w: 22, rot: 3 },
+  esplai: { left: 4.8, top: 80.8, w: 21.9, rot: 0 },
+  menjador: { left: 25.8, top: 80.8, w: 18.4, rot: 0 },
+  nexes: { left: 46.8, top: 80.8, w: 17.1, rot: 0 },
+  masia: { left: 64.1, top: 80.8, w: 21.1, rot: 0 },
 };
 
 export default function Folders({ onOpen, variant = 'desk' }: { onOpen: (id: ExperienceId, el: HTMLElement) => void; variant?: 'desk' | 'list' }) {
