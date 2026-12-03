@@ -283,7 +283,7 @@ export default function Dossier({ id }: { id: ExperienceId }) {
                 </button>
               ))}
             </div>
-            <div className="dossier__sheets">
+            <div className="dossier__sheets" tabIndex={0} role="region" aria-label={TABS[tab].label}>
               <section className="dossier__sheet" id="sheet-context" role="tabpanel" aria-labelledby="tab-context" data-on={tab === 0}>
                 <h3 className="dossier__h">{t.ui.tabContext}</h3>
                 {id === 'esplai' ? (
