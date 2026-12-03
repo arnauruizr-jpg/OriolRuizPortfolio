@@ -90,7 +90,7 @@ const es: SiteContent = {
     whereNext: 'Hacia dónde voy',
     readText: 'Lee el libro en formato texto',
     capCasa: 'Oriol Ruiz',
-    capFinestra: 'La ventana de la habitación',
+    capFinestra: 'Conocer otras realidades',
     capOlivera: 'Mis raíces',
     capPrestatgeria: 'Mi formación',
     capDespatx: 'El trabajo con personas',

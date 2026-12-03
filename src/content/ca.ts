@@ -90,7 +90,7 @@ const ca: SiteContent = {
     whereNext: 'Cap on vaig',
     readText: 'Llegeix el llibre en format text',
     capCasa: 'Oriol Ruiz',
-    capFinestra: "La finestra de l'habitació",
+    capFinestra: 'Conèixer altres realitats',
     capOlivera: 'Les meves arrels',
     capPrestatgeria: 'La meva formació',
     capDespatx: 'El treball amb persones',

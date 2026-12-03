@@ -7,6 +7,7 @@ import { useRouter } from '../navigation/router';
 import Link from '../components/Link';
 import { durationLabel, formatPeriod, monthIndex, yearsLabel } from '../utils/dates';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { BASE } from '../utils/routes';
 
 interface VariantProps { x: ExperienceText; e: ExperienceMeta; t: SiteContent }
 interface Sheets { learn: ReactNode; figure?: ReactNode }
@@ -125,10 +126,28 @@ export default function Dossier({ id }: { id: ExperienceId }) {
   const dialog = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>(reduced ? 'open' : 'closed');
   const [tab, setTab] = useState(0);
+  const closingRef = useRef(false);
   const close = () => {
-    if (reduced) { navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true }); return; }
+    const back = () => navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true });
+    if (reduced) { back(); return; }
+    if (closingRef.current) return;
+    closingRef.current = true;
     setPhase('closing');
-    window.setTimeout(() => navigate({ room: 'despatx' }, { transition: 'none', keepScroll: true }), 650);
+    // la coberta es tanca i la carpeta torna volant al seu lloc de la taula
+    window.setTimeout(() => {
+      const d = dialog.current;
+      const cover = d?.querySelector<HTMLElement>('.dossier__cover');
+      const folder = Array.from(document.querySelectorAll<HTMLElement>(`.folder--${id}`)).find((f) => f.getBoundingClientRect().width > 0);
+      if (!d || !cover || !folder) { back(); return; }
+      const c = cover.getBoundingClientRect(), dr = d.getBoundingClientRect(), to = folder.getBoundingClientRect();
+      gsap.set(d, { transformOrigin: `${((c.left + c.width / 2 - dr.left) / dr.width) * 100}% ${((c.top + c.height / 2 - dr.top) / dr.height) * 100}%` });
+      gsap.to('.dossier-backdrop', { opacity: 0, duration: 0.45, ease: 'power1.out' });
+      gsap.to(d, {
+        x: to.left + to.width / 2 - (c.left + c.width / 2), y: to.top + to.height / 2 - (c.top + c.height / 2),
+        scale: Math.min(to.width / c.width, 1), rotateX: 48, duration: 0.5, ease: 'power3.in', onComplete: back,
+      });
+      gsap.to(d, { opacity: 0, duration: 0.12, delay: 0.4 });
+    }, 760);
   };
 
   // L'expedient surt volant des de la carpeta de la taula i la coberta s'obre
@@ -136,6 +155,7 @@ export default function Dossier({ id }: { id: ExperienceId }) {
     const d = dialog.current;
     if (!d || reduced) return;
     setPhase('closed');
+    closingRef.current = false;
     const from = arrival.folderRect;
     arrival.folderRect = null;
     const cover = d.querySelector<HTMLElement>('.dossier__cover');
@@ -147,12 +167,12 @@ export default function Dossier({ id }: { id: ExperienceId }) {
       const ox = ((c.left + c.width / 2 - dr.left) / dr.width) * 100;
       const oy = ((c.top + c.height / 2 - dr.top) / dr.height) * 100;
       tw = gsap.fromTo(d,
-        { transformOrigin: `${ox}% ${oy}%`, x: from.left + from.width / 2 - (c.left + c.width / 2), y: from.top + from.height / 2 - (c.top + c.height / 2), scale: s, rotateX: 48, opacity: 0.6 },
-        { x: 0, y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.75, ease: 'power3.out', clearProps: 'transform,opacity' });
+        { transformOrigin: `${ox}% ${oy}%`, x: from.left + from.width / 2 - (c.left + c.width / 2), y: from.top + from.height / 2 - (c.top + c.height / 2), scale: s, rotateX: 48, opacity: 0.9 },
+        { x: 0, y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform,opacity' });
     } else {
       tw = gsap.fromTo(d, { y: 30, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform,opacity' });
     }
-    const t1 = window.setTimeout(() => setPhase('open'), from ? 700 : 300);
+    const t1 = window.setTimeout(() => setPhase('open'), from ? 720 : 320);
     return () => { tw?.kill(); window.clearTimeout(t1); };
   }, [id, reduced]);
 
@@ -266,6 +286,11 @@ export default function Dossier({ id }: { id: ExperienceId }) {
             <div className="dossier__sheets">
               <section className="dossier__sheet" id="sheet-context" role="tabpanel" aria-labelledby="tab-context" data-on={tab === 0}>
                 <h3 className="dossier__h">{t.ui.tabContext}</h3>
+                {id === 'esplai' ? (
+                  <figure className="dossier__photo">
+                    <img src={`${BASE}assets/fotos/esplai-grup.webp`} alt="" loading="lazy" />
+                  </figure>
+                ) : null}
                 <div className="dossier__context prose">
                   {x.context.map((p, i) => <p key={i} className={i === 0 ? 'dossier__lead' : undefined}>{p}</p>)}
                 </div>

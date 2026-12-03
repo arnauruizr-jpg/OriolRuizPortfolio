@@ -140,3 +140,6 @@
 .bv-text--end .bv-vignette { height: 46%; object-position: center 30%; border-radius: 6px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 10px 24px rgba(80, 50, 20, 0.2); border: 6px solid #fffaf0; }
 .bv-text--end { justify-content: flex-start; }
 .bv-plate img { filter: none; }
+.bv-vignette { object-position: center 38%; }
+.bv-page--text .bv-vignette { height: 12rem; }
+.bv-book[data-single] .bv-page--text .bv-vignette { height: 9rem; }

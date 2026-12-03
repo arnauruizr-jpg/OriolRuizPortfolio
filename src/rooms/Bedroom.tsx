@@ -11,7 +11,6 @@ import { BASE } from '../utils/routes';
 import './bedroom.css';
 
 
-const plate = (n: string) => `${BASE}assets/book/${n}.webp`;
 const foto = (n: string) => `${BASE}assets/fotos/${n}.webp`;
 /** Posició dels tres llibres pintats a la prestatgeria (marc 1600×1000). */
 const HERO_SHELF = { x: 1352, w: 142 };
@@ -37,11 +36,11 @@ function useLifeBook(): ShelfBook {
       },
       { kind: 'chapter', eyebrow: `${t.ui.chapter} I · ${t.ui.whoIAmSub}`, title: t.ui.whoIAm, body: [t.about.intro[0]] },
       { kind: 'text', body: t.about.intro.slice(1) },
-      { kind: 'image', img: plate('finestra'), caption: t.ui.capFinestra },
+      { kind: 'image', img: foto('oriol-perfil'), caption: t.ui.capFinestra },
       { kind: 'image', img: foto('arrels-neu'), caption: t.ui.capOlivera },
       { kind: 'chapter', eyebrow: `${t.ui.chapter} II · ${t.ui.rootsSub}`, title: t.ui.roots, body: t.about.roots },
       { kind: 'text', eyebrow: `${t.ui.chapter} III`, title: t.ui.values, items: vals.slice(0, 3) },
-      { kind: 'text', items: vals.slice(3) , img: plate('paisatge') },
+      { kind: 'text', items: vals.slice(3), img: foto('muntanya') },
       { kind: 'image', img: foto('formacio-diploma'), caption: t.ui.capPrestatgeria },
       {
         kind: 'text', eyebrow: `${t.ui.chapter} IV · ${t.ui.studiesSub}`, title: t.ui.myStudies,
@@ -114,7 +113,7 @@ export default function Bedroom() {
               <span className="shelf3d__spine" aria-hidden="true" />
               <span className="shelf3d__cover" aria-hidden="true">
                 <span className="shelf3d__frame" />
-                <span className="lifebook__vignette" style={{ backgroundImage: `url(${plate('casa')})` }} />
+                <span className="lifebook__vignette" style={{ backgroundImage: `url(${foto('oriol-pont')})` }} />
                 <span className="shelf3d__sub">Oriol Ruiz</span>
                 <span className="shelf3d__title">{book.title}</span>
                 <span className="shelf3d__num">{t.ui.bookSub}</span>
