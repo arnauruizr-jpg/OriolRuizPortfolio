@@ -12,3 +12,5 @@
 - [ ] Correu i altres canals de contacte autoritzats
 - [ ] Confirmar l'idioma predeterminat (ara: català)
 - [ ] Revisió dels textos i traduccions per part de l'Oriol
+
+- [ ] Foto del grup de l'esplai (foulard de Fajmacor): s'han pixelat totes les cares menys la del noi de samarreta lila, que s'ha suposat que és l'Oriol. Cal confirmar-ho

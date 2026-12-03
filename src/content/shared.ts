@@ -60,17 +60,29 @@ export const SITE_URL = 'https://arnauruizr-jpg.github.io/OriolRuizPortfolio/';
  */
 export interface GardenItem {
   id: string; x: number; y: number; w: number; h: number; icon: string;
+  /** Foto opcional (public/assets/fotos/<photo>.webp). */
+  photo?: string;
   ca: { title: string; text: string }; es: { title: string; text: string };
 }
 /** Aficions (indicades per l'Arnau; pendents que l'Oriol les revisi i les completi). Coordenades del marc 1600×1000. */
 export const GARDEN_ITEMS: GardenItem[] = [
+  {
+    id: 'foulard', x: 770, y: 112, w: 100, h: 140, icon: '🧣', photo: 'esplai-grup',
+    ca: { title: 'El foulard de Fajmacor', text: "El foulard com a insígnia. L'espai que em va fer créixer i ser la persona que soc avui dia. L'oportunitat de compartir amb els altres." },
+    es: { title: 'El pañuelo de Fajmacor', text: 'El pañuelo como insignia. El espacio que me hizo crecer y ser la persona que soy hoy. La oportunidad de compartir con los demás.' },
+  },
+  {
+    id: 'maleta', x: 880, y: 670, w: 115, h: 115, icon: '🧳', photo: 'oriol-perfil',
+    ca: { title: 'La maleta', text: "Sempre al meu costat. La que m'ha permès conèixer altres cultures i realitats. Un viatge que mai s'atura." },
+    es: { title: 'La maleta', text: 'Siempre a mi lado. La que me ha permitido conocer otras culturas y realidades. Un viaje que nunca se detiene.' },
+  },
   {
     id: 'futbol', x: 1312, y: 692, w: 86, h: 86, icon: '⚽',
     ca: { title: 'El futbol', text: "La pilota sempre a prop. El futbol m'ensenya el mateix que la feina: ningú guanya sol, i l'equip es construeix cada dia." },
     es: { title: 'El fútbol', text: 'La pelota siempre cerca. El fútbol me enseña lo mismo que el trabajo: nadie gana solo, y el equipo se construye cada día.' },
   },
   {
-    id: 'muntanya', x: 1330, y: 280, w: 260, h: 140, icon: '⛰️',
+    id: 'muntanya', x: 1330, y: 280, w: 260, h: 140, icon: '⛰️', photo: 'muntanya',
     ca: { title: 'La muntanya', text: 'Caminar, pujar i mirar lluny. A la muntanya desconnecto i recupero la calma per tornar amb energia.' },
     es: { title: 'La montaña', text: 'Caminar, subir y mirar lejos. En la montaña desconecto y recupero la calma para volver con energía.' },
   },

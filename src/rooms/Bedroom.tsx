@@ -12,6 +12,7 @@ import './bedroom.css';
 
 
 const plate = (n: string) => `${BASE}assets/book/${n}.webp`;
+const foto = (n: string) => `${BASE}assets/fotos/${n}.webp`;
 /** Posició dels tres llibres pintats a la prestatgeria (marc 1600×1000). */
 const HERO_SHELF = { x: 1352, w: 142 };
 /** Folis (començant per 1) on comença cada capítol del llibre. */
@@ -23,7 +24,7 @@ function useLifeBook(): ShelfBook {
     const vals = VALUES.map((v, i) => ({ n: `0${i + 1}`, title: t.values[v].name, text: t.values[v].text }));
     const [b0, b1, b2] = BOOKS;
     const pages: Page[] = [
-      { kind: 'image', img: plate('casa'), caption: t.ui.capCasa },
+      { kind: 'image', img: foto('oriol-pont'), caption: t.ui.capCasa },
       { kind: 'title', eyebrow: 'Oriol Ruiz', title: t.ui.whoIAm, note: t.exterior.tagline },
       {
         kind: 'contents', title: t.ui.contents, items: [
@@ -37,11 +38,11 @@ function useLifeBook(): ShelfBook {
       { kind: 'chapter', eyebrow: `${t.ui.chapter} I · ${t.ui.whoIAmSub}`, title: t.ui.whoIAm, body: [t.about.intro[0]] },
       { kind: 'text', body: t.about.intro.slice(1) },
       { kind: 'image', img: plate('finestra'), caption: t.ui.capFinestra },
-      { kind: 'image', img: plate('olivera'), caption: t.ui.capOlivera },
+      { kind: 'image', img: foto('arrels-neu'), caption: t.ui.capOlivera },
       { kind: 'chapter', eyebrow: `${t.ui.chapter} II · ${t.ui.rootsSub}`, title: t.ui.roots, body: t.about.roots },
       { kind: 'text', eyebrow: `${t.ui.chapter} III`, title: t.ui.values, items: vals.slice(0, 3) },
       { kind: 'text', items: vals.slice(3) , img: plate('paisatge') },
-      { kind: 'image', img: plate('prestatgeria'), caption: t.ui.capPrestatgeria },
+      { kind: 'image', img: foto('formacio-diploma'), caption: t.ui.capPrestatgeria },
       {
         kind: 'text', eyebrow: `${t.ui.chapter} IV · ${t.ui.studiesSub}`, title: t.ui.myStudies,
         items: [{ n: '01', title: t.books[b0].title, text: t.books[b0].body.join(' ') }, { n: '02', title: t.books[b1].title, text: t.books[b1].body[0] }],
@@ -50,10 +51,10 @@ function useLifeBook(): ShelfBook {
         kind: 'text',
         items: [{ title: '', text: t.books[b1].body.slice(1).join(' ') }, { n: '03', title: t.books[b2].title, text: t.books[b2].body.join(' ') }],
       },
-      { kind: 'image', img: plate('despatx'), caption: t.ui.capDespatx },
+      { kind: 'image', img: foto('despatx-presentacio'), caption: t.ui.capDespatx },
       { kind: 'quote', body: [t.about.closing] },
       {
-        kind: 'end', eyebrow: t.ui.epilogue, title: t.ui.whereNext, body: [t.about.toOffice],
+        kind: 'end', img: foto('oriol-camina'), eyebrow: t.ui.epilogue, title: t.ui.whereNext, body: [t.about.toOffice],
         action: <Link className="btn btn--solid" to={{ room: 'despatx' }} transition="enter" onClick={() => document.body.style.removeProperty('overflow')}>{t.ui.toOffice} →</Link>,
       },
     ];

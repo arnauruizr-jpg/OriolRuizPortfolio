@@ -327,3 +327,10 @@ html[data-transition='leave']::view-transition-new(root) { animation-name: vt-ar
   .room-hero__hint { color: var(--charcoal); }
   .room-hero--dark .room-hero__copy { background: rgba(34, 26, 18, 0.88); }
 }
+
+/* Marges rectes: text justificat (amb partició de mots) a tot el portafoli */
+.bv-text p, .bv-items dd, .dossier__context p, .prose p, .lede, .stickers li, .field__notes li, .masia-list li,
+.g-card__text, .garden-card__text, .closing__next p, .profile p, .lifebook__text p, .book-text__body p, .book-text__body dd {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+.bv-quote p, .bv-title p, .bv-plate figcaption { text-align: center; hyphens: manual; }

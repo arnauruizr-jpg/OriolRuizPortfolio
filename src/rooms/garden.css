@@ -70,3 +70,17 @@
 .garden .hotspot__label { opacity: 1; transform: translate(-50%, 0); background: rgba(251, 247, 238, 0.95); color: var(--charcoal); border-radius: 999px; box-shadow: 0 6px 16px rgba(30, 40, 10, 0.3); }
 .garden .hotspot:hover .hotspot__label, .garden .hotspot:focus-visible .hotspot__label { background: var(--charcoal); color: var(--lime); }
 @media (max-aspect-ratio: 1/1) { .garden .room-hero .stage__frame { width: 125vw; height: calc(125vw / 1.6); transform: translateX(-55%); } .garden .hotspot__label { display: none; } }
+
+/* ---------- Foulard i maleta ---------- */
+.g-obj { position: absolute; z-index: 1; pointer-events: none; overflow: visible; filter: drop-shadow(0 4px 4px rgba(30, 40, 10, 0.35)) saturate(0.85); }
+.g-foulard__cloth { transform-box: view-box; transform-origin: 54px 16px; animation: g-sway 4.5s ease-in-out infinite alternate; }
+@keyframes g-sway { from { transform: rotate(-3deg); } to { transform: rotate(3.5deg); } }
+.garden[data-fx='foulard'] .g-foulard__cloth { animation: g-flutter 0.9s ease-in-out 2; }
+@keyframes g-flutter { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) skewX(6deg); } 70% { transform: rotate(10deg) skewX(-4deg); } }
+.g-maleta { transform-origin: 50% 95%; }
+.garden[data-fx='maleta'] .g-maleta { animation: g-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes g-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-14%) rotate(-6deg); } 55% { transform: translateY(0) rotate(3deg); } 75% { transform: translateY(-4%) rotate(-1deg); } }
+.g-card--photo { display: grid; grid-template-columns: 9rem 1fr; column-gap: 1.2rem; align-items: start; padding: 1rem 2.8rem 1.1rem 1rem; width: min(36rem, 94vw); }
+.g-card--photo .g-card__photo { grid-row: 1 / span 2; width: 100%; height: 100%; min-height: 9rem; max-height: 12rem; object-fit: cover; border-radius: 10px; display: block; }
+@media (max-aspect-ratio: 1/1) { .g-card--photo { grid-template-columns: 6.5rem 1fr; padding: 0.8rem 2.6rem 0.9rem 0.8rem; } .g-card--photo .g-card__photo { min-height: 7rem; } }
+@media (prefers-reduced-motion: reduce) { .g-foulard__cloth, .g-maleta { animation: none !important; } }
