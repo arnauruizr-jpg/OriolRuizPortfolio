@@ -9,6 +9,12 @@ export interface Page {
   kind: 'title' | 'text' | 'quote' | 'chapter' | 'image' | 'contents' | 'end';
   eyebrow?: string; title?: string; body?: string[]; note?: string;
   img?: string; caption?: string; items?: PageItem[];
+  /** Foto que omple l'espai que queda sota el text. */
+  fill?: string; fillCaption?: string; fillPos?: string;
+  /** Foto petita encaixada dins del text (el text l'envolta). */
+  inset?: string;
+  /** Petit camí il·lustrat al peu de la pàgina (etapes en ordre). */
+  trail?: string[];
   /** Botó final (p. ex. anar al despatx). */
   action?: ReactNode;
 }
@@ -50,10 +56,16 @@ function PageView({ p, n, onJump }: { p?: Page; n: number; onJump: (page: number
     </nav>
   );
   else inner = (
-    <div className={`bv-text${p.kind === 'end' ? ' bv-text--end' : ''}`}>
+    <div className={`bv-text${p.kind === 'end' ? ' bv-text--end' : ''}${p.fill || p.trail ? ' bv-text--fill' : ''}`}>
       {p.img ? <img className="bv-vignette" src={p.img} alt="" loading="lazy" decoding="async" /> : null}
       {p.eyebrow ? <p className="bv-eyebrow">{p.eyebrow}</p> : null}
       {p.title ? <h4>{p.title}</h4> : null}
+      {p.inset ? (
+        <figure className="bv-inset">
+          <img src={p.inset} alt="" loading="lazy" decoding="async" />
+          {p.fillCaption ? <figcaption>{p.fillCaption}</figcaption> : null}
+        </figure>
+      ) : null}
       {p.body?.map((t, i) => <p key={i} className={i === 0 && p.kind === 'chapter' && !p.items ? 'bv-drop' : undefined}>{t}</p>)}
       {p.items ? (
         <dl className="bv-items">
@@ -61,6 +73,17 @@ function PageView({ p, n, onJump }: { p?: Page; n: number; onJump: (page: number
         </dl>
       ) : null}
       {p.action ? <div className="bv-action">{p.action}</div> : null}
+      {p.trail ? (
+        <ol className="bv-trail" aria-hidden="true">
+          {p.trail.map((st, i) => <li key={st}><span className="bv-trail__dot">{['I', 'II', 'III', 'IV'][i]}</span><span className="bv-trail__t">{st}</span></li>)}
+        </ol>
+      ) : null}
+      {p.fill ? (
+        <figure className="bv-fill">
+          <span className="bv-fill__frame"><img src={p.fill} alt="" loading="lazy" decoding="async" style={p.fillPos ? { objectPosition: p.fillPos } : undefined} /></span>
+          {p.fillCaption ? <figcaption>{p.fillCaption}</figcaption> : null}
+        </figure>
+      ) : null}
     </div>
   );
   return <div className={`bv-page bv-page--${p.kind}`}>{inner}<span className="bv-folio" aria-hidden="true">{n}</span></div>;

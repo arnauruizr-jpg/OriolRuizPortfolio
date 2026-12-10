@@ -25,6 +25,29 @@ function Bridge({ from, to, toSmall, accent }: { from: string; to: string; toSma
   );
 }
 
+/** Icones de traç per a les targetes «Què em va aportar?» del menjador (en el mateix ordre que els aprenentatges). */
+const ICONS: ReactNode[] = [
+  // entorn educatiu: llibre obert
+  <g key="a" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M4 8c4-1.5 8-1.5 12 1v16c-4-2.5-8-2.5-12-1z" /><path d="M28 8c-4-1.5-8-1.5-12 1v16c4-2.5 8-2.5 12-1z" /></g>,
+  // acompanyament: dues mans
+  <g key="b" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="9" r="3.2" /><circle cx="22" cy="12" r="2.4" /><path d="M5 26c0-5 2.7-8.5 6-8.5s6 3.5 6 8.5" /><path d="M17.5 26c.3-3.6 2-6 4.5-6s4.2 2.4 4.5 6" /></g>,
+  // convivència: bafarades
+  <g key="c" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M4 7h15v9H10l-4 3.5V16H4z" /><path d="M13 19.5V21h9l4 3.5V21h2v-9h-6" /></g>,
+  // paciència i observació: ull
+  <g key="d" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z" strokeLinejoin="round" /><circle cx="16" cy="16" r="4" /></g>,
+  // treball coordinat: tres persones
+  <g key="e" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="16" cy="9" r="3" /><circle cx="7.5" cy="12" r="2.4" /><circle cx="24.5" cy="12" r="2.4" /><path d="M10.5 25c0-4 2.5-7 5.5-7s5.5 3 5.5 7" /><path d="M3 24c0-3 2-5 4.5-5 1 0 2 .3 2.7 1" /><path d="M29 24c0-3-2-5-4.5-5-1 0-2 .3-2.7 1" /></g>,
+  // actitud propera: cor
+  <g key="f" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M16 26S5 19.5 5 12.2C5 9 7.4 6.5 10.4 6.5c2.4 0 4.2 1.4 5.6 3.5 1.4-2.1 3.2-3.5 5.6-3.5 3 0 5.4 2.5 5.4 5.7C27 19.5 16 26 16 26z" /></g>,
+];
+
+/** Imatge que acompanya el text del context (sota el text). */
+const VISUAL: Partial<Record<ExperienceId, { src: string; cap?: string; pos?: string }>> = {
+  esplai: { src: 'esplai-grup', pos: 'center 30%' },
+  menjador: { src: 'menjador', cap: 'capMenjador' },
+  masia: { src: 'masia', cap: 'capMasia' },
+};
+
 /** Esplai: àlbum documental amb notes enganxades. */
 function esplai({ x, t }: VariantProps): Sheets {
   return {
@@ -42,7 +65,17 @@ function menjador({ x, t, e }: VariantProps): Sheets {
   const esplaiMeta = EXPERIENCES.find((m) => m.id === 'esplai')!;
   const span = (a: string, b: string) => ({ left: `${((+a.slice(0, 4) - 2017) * 12 + +a.slice(5) - 1) / 84 * 100}%`, width: `${(((+b.slice(0, 4) - 2017) * 12 + +b.slice(5)) - ((+a.slice(0, 4) - 2017) * 12 + +a.slice(5) - 1)) / 84 * 100}%` });
   return {
-    learn: <div className="ruled"><ul className="ruled__list">{x.learnings.map((l, i) => <li key={i}>{l}</li>)}</ul></div>,
+    learn: (
+      <ul className="lcards">
+        {x.learnings.map((l, i) => (
+          <li key={i} className="lcard">
+            <span className="lcard__icon" aria-hidden="true"><svg viewBox="0 0 32 32">{ICONS[i % ICONS.length]}</svg></span>
+            <span className="lcard__n" aria-hidden="true">0{i + 1}</span>
+            <span className="lcard__t">{l}</span>
+          </li>
+        ))}
+      </ul>
+    ),
     figure: (
       <figure className="overlap" aria-label={x.significance}>
         <div className="overlap__row"><span className="overlap__name">{t.experiences.esplai.role}</span><span className="overlap__track"><span className="overlap__bar overlap__bar--a" style={span(esplaiMeta.start, esplaiMeta.end!)} /></span></div>
@@ -71,7 +104,13 @@ function masia({ x, t }: VariantProps): Sheets {
     { label: `${t.experiences.nexes.programme?.split(' · ')[0]} · ${t.experiences.nexes.organization}`, year: '2024' },
   ];
   return {
-    learn: <ol className="masia-list">{x.learnings.map((l, i) => <li key={i}>{l}</li>)}</ol>,
+    learn: (
+      <ol className="lcards lcards--plain">
+        {x.learnings.map((l, i) => (
+          <li key={i} className="lcard"><span className="lcard__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="lcard__t">{l}</span></li>
+        ))}
+      </ol>
+    ),
     figure: (
       <figure className="converge">
         <div className="converge__grid">
@@ -211,6 +250,7 @@ export default function Dossier({ id }: { id: ExperienceId }) {
 
   useEffect(() => { dialog.current?.querySelector('.dossier__sheets')?.scrollTo(0, 0); }, [tab]);
   const sheets = VARIANTS[id]({ x, e, t });
+  const visual = VISUAL[id];
   const duration = durationLabel(e, t.ui);
   const TABS = [
     { k: 'context', label: t.ui.tabContext },
@@ -286,14 +326,15 @@ export default function Dossier({ id }: { id: ExperienceId }) {
             <div className="dossier__sheets" tabIndex={0} role="region" aria-label={TABS[tab].label}>
               <section className="dossier__sheet" id="sheet-context" role="tabpanel" aria-labelledby="tab-context" data-on={tab === 0}>
                 <h3 className="dossier__h">{t.ui.tabContext}</h3>
-                {id === 'esplai' ? (
-                  <figure className="dossier__photo">
-                    <img src={`${BASE}assets/fotos/esplai-grup.webp`} alt="" loading="lazy" />
-                  </figure>
-                ) : null}
                 <div className="dossier__context prose">
                   {x.context.map((p, i) => <p key={i} className={i === 0 ? 'dossier__lead' : undefined}>{p}</p>)}
                 </div>
+                {visual ? (
+                  <figure className={`dossier__photo dossier__photo--${id}`}>
+                    <img src={`${BASE}assets/fotos/${visual.src}.webp`} alt="" loading="lazy" style={visual.pos ? { objectPosition: visual.pos } : undefined} />
+                    {visual.cap ? <figcaption>{t.ui[visual.cap]}</figcaption> : null}
+                  </figure>
+                ) : null}
               </section>
               <section className="dossier__sheet" id="sheet-learn" role="tabpanel" aria-labelledby="tab-learn" data-on={tab === 1}>
                 <h3 className="dossier__h">{x.learningsTitle}</h3>

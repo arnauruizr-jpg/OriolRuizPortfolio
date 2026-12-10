@@ -15,7 +15,7 @@ const foto = (n: string) => `${BASE}assets/fotos/${n}.webp`;
 /** Posició dels tres llibres pintats a la prestatgeria (marc 1600×1000). */
 const HERO_SHELF = { x: 1352, w: 142 };
 /** Folis (començant per 1) on comença cada capítol del llibre. */
-const CH = { qui: 4, arrels: 8, valors: 9, estudis: 12, epileg: 15 } as const;
+const CH = { qui: 4, arrels: 6, valors: 7, estudis: 9, epileg: 12 } as const;
 
 function useLifeBook(): ShelfBook {
   const { t, navigate } = useRouter();
@@ -34,27 +34,27 @@ function useLifeBook(): ShelfBook {
           { n: '', title: t.ui.whereNext, text: t.ui.epilogue, page: CH.epileg },
         ],
       },
-      { kind: 'chapter', eyebrow: `${t.ui.chapter} I · ${t.ui.whoIAmSub}`, title: t.ui.whoIAm, body: [t.about.intro[0]] },
-      { kind: 'text', body: t.about.intro.slice(1) },
-      { kind: 'image', img: foto('oriol-perfil'), caption: t.ui.capFinestra },
-      { kind: 'image', img: foto('arrels-neu'), caption: t.ui.capOlivera },
-      { kind: 'chapter', eyebrow: `${t.ui.chapter} II · ${t.ui.rootsSub}`, title: t.ui.roots, body: t.about.roots },
+      // Les pàgines de text acaben amb una foto que n'omple la resta (cada foto surt un sol cop)
+      { kind: 'chapter', eyebrow: `${t.ui.chapter} I · ${t.ui.whoIAmSub}`, title: t.ui.whoIAm, body: [t.about.intro[0]], fill: foto('oriol-perfil'), fillCaption: t.ui.capFinestra },
+      { kind: 'text', body: t.about.intro.slice(1), fill: foto('despatx-presentacio'), fillCaption: t.ui.capDespatx, fillPos: 'center 35%' },
+      { kind: 'chapter', eyebrow: `${t.ui.chapter} II · ${t.ui.rootsSub}`, title: t.ui.roots, body: t.about.roots, inset: foto('arrels-neu'), fillCaption: t.ui.capOlivera },
       { kind: 'text', eyebrow: `${t.ui.chapter} III`, title: t.ui.values, items: vals.slice(0, 3) },
-      { kind: 'text', items: vals.slice(3), img: foto('muntanya') },
-      { kind: 'image', img: foto('formacio-diploma'), caption: t.ui.capPrestatgeria },
+      { kind: 'text', items: vals.slice(3), fill: foto('muntanya'), fillPos: 'center 30%' },
       {
         kind: 'text', eyebrow: `${t.ui.chapter} IV · ${t.ui.studiesSub}`, title: t.ui.myStudies,
-        items: [{ n: '01', title: t.books[b0].title, text: t.books[b0].body.join(' ') }, { n: '02', title: t.books[b1].title, text: t.books[b1].body[0] }],
+        items: [{ n: '01', title: t.books[b0].title, text: t.books[b0].body.join(' ') }, { n: '02', title: t.books[b1].title, text: t.books[b1].body.join(' ') }],
+        trail: BOOKS.map((b) => t.books[b].spine),
       },
       {
         kind: 'text',
-        items: [{ title: '', text: t.books[b1].body.slice(1).join(' ') }, { n: '03', title: t.books[b2].title, text: t.books[b2].body.join(' ') }],
+        items: [{ n: '03', title: t.books[b2].title, text: t.books[b2].body.join(' ') }],
+        fill: foto('formacio-diploma'), fillCaption: t.ui.capPrestatgeria, fillPos: 'center 30%',
       },
-      { kind: 'image', img: foto('despatx-presentacio'), caption: t.ui.capDespatx },
       { kind: 'quote', body: [t.about.closing] },
       {
-        kind: 'end', img: foto('oriol-camina'), eyebrow: t.ui.epilogue, title: t.ui.whereNext, body: [t.about.toOffice],
+        kind: 'end', eyebrow: t.ui.epilogue, title: t.ui.whereNext, body: [t.about.toOffice],
         action: <Link className="btn btn--solid" to={{ room: 'despatx' }} transition="enter" onClick={() => document.body.style.removeProperty('overflow')}>{t.ui.toOffice} →</Link>,
+        fill: foto('oriol-camina'), fillPos: 'center 12%',
       },
     ];
     return { id: 'llibre', tone: 'red', title: t.ui.whoIAm, subtitle: t.ui.bookSub, pages };

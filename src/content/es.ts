@@ -93,6 +93,8 @@ const es: SiteContent = {
     capFinestra: 'Conocer otras realidades',
     capOlivera: 'Mis raíces',
     capPrestatgeria: 'Mi formación',
+    capMasia: 'La Masia (ilustración)',
+    capMenjador: 'El comedor escolar (ilustración)',
     capDespatx: 'El trabajo con personas',
     fileOf: 'Expediente',
     duration: 'Duración',
