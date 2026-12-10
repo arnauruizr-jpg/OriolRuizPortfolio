@@ -14,5 +14,5 @@
 - [ ] Revisió dels textos i traduccions per part de l'Oriol
 
 - [ ] Foto del grup de l'esplai (foulard de Fajmacor): s'han pixelat totes les cares menys la del noi de samarreta lila, que s'ha suposat que és l'Oriol. Cal confirmar-ho
-- [ ] Ronda 7: les imatges del menjador i de La Masia són il·lustracions pintades (generades), no fotos reals. Si l'Oriol té fotos pròpies o autoritzades, es poden substituir a public/assets/fotos/menjador.webp i masia.webp
+- [ ] Ronda 7: la imatge del menjador és una il·lustració pintada (generada). La de La Masia ja és una foto real (enviada per l'Arnau)
 - [ ] Foulard de Fajmacor: s'ha pintat blau cel segons la foto de l'esplai. Confirmar color o escut si en té un de concret

@@ -45,7 +45,7 @@ const ICONS: ReactNode[] = [
 const VISUAL: Partial<Record<ExperienceId, { src: string; cap?: string; pos?: string }>> = {
   esplai: { src: 'esplai-grup', pos: 'center 30%' },
   menjador: { src: 'menjador', cap: 'capMenjador' },
-  masia: { src: 'masia', cap: 'capMasia' },
+  masia: { src: 'masia', cap: 'capMasia', pos: 'center 42%' },
 };
 
 /** Esplai: àlbum documental amb notes enganxades. */

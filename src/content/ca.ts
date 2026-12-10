@@ -93,7 +93,7 @@ const ca: SiteContent = {
     capFinestra: 'Conèixer altres realitats',
     capOlivera: 'Les meves arrels',
     capPrestatgeria: 'La meva formació',
-    capMasia: 'La Masia (il·lustració)',
+    capMasia: 'La Masia · Centre de Formació Oriol Tort',
     capMenjador: 'El menjador escolar (il·lustració)',
     capDespatx: 'El treball amb persones',
     fileOf: 'Expedient',
