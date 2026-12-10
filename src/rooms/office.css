@@ -22,7 +22,7 @@
   position: absolute; inset: 0; padding: 12% 10% 8%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15em;
   border-bottom: 3px solid var(--edge);
 }
-.folder__title { font-family: var(--serif); font-size: clamp(0.85rem, 1.25vw, 1.35rem); line-height: 1.05; font-weight: 600; }
+.folder__title { font-family: var(--display); font-size: clamp(0.85rem, 1.25vw, 1.35rem); line-height: 1.05; font-weight: 600; }
 .folder__role { font-size: clamp(0.55rem, 0.72vw, 0.78rem); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; }
 .folder__org { font-size: clamp(0.55rem, 0.7vw, 0.76rem); line-height: 1.2; }
 .folder__badge {
@@ -79,7 +79,7 @@
 .timeline__row { display: grid; grid-template-columns: var(--label) 1fr; gap: 1.5rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid rgba(48, 45, 39, 0.15); }
 .timeline__label { display: grid; gap: 0.1rem; }
 .timeline__stage { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--olive-text); }
-.timeline__role { font-family: var(--serif); font-size: 1.35rem; line-height: 1.15; text-decoration: none; font-weight: 600; }
+.timeline__role { font-family: var(--display); font-size: 1.35rem; line-height: 1.15; text-decoration: none; font-weight: 600; }
 .timeline__role:hover { text-decoration: underline; text-underline-offset: 4px; }
 .timeline__meta { font-size: 0.86rem; color: var(--charcoal-soft); }
 .timeline__track { position: relative; height: 34px; }
@@ -112,7 +112,7 @@
 }
 .cmap__comp { padding: 0.45rem 0.85rem; font-size: 0.95rem; box-shadow: 2px 2px 0 rgba(90, 66, 48, 0.15); }
 .cmap__src { display: grid; width: 100%; padding: 0.65rem 0.95rem; gap: 0.1rem; box-shadow: 3px 3px 0 rgba(90, 66, 48, 0.18); }
-.cmap__src-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+.cmap__src-name { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
 .cmap__src-meta { font-size: 0.8rem; color: var(--charcoal-soft); }
 .cmap__src--masia { border-left: 4px solid var(--terracotta); }
 .cmap__src--nexes { border-left: 4px solid var(--olive); }

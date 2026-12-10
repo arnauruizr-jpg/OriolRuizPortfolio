@@ -32,7 +32,7 @@
 .dossier__meta { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 .dossier__meta dt { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; opacity: 0.7; }
 .dossier__meta dd { margin: 0; font-weight: 600; }
-.dossier__role { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin: 0 0 0.7rem; }
+.dossier__role { font-family: var(--display); font-size: 1.3rem; font-weight: 600; margin: 0 0 0.7rem; }
 .dossier__body { display: grid; gap: 2.5rem; }
 .dossier__h { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 1rem; }
 .dossier__context p { font-size: 1.05rem; }
@@ -41,7 +41,7 @@
 .dossier__skills li { border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); padding: 0.3rem 0.75rem; font-size: 0.9rem; }
 .dossier__nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
 .dossier__navlink { display: grid; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; min-height: 44px; }
-.dossier__navlink span { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.dossier__navlink span { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
 .dossier__navlink:hover span { text-decoration: underline; }
 .dossier__navlink--next { text-align: right; }
 @media (max-width: 640px) {
@@ -107,7 +107,7 @@
 .converge__strands li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; min-height: 2.6rem; }
 .converge__year { font-family: var(--serif); color: var(--accent); }
 .converge__lines { width: 100%; height: 100%; color: var(--accent); }
-.converge__target { align-self: center; font-family: var(--serif); font-size: 1.8rem; line-height: 1.1; padding-left: 1rem; border-left: 3px solid var(--accent); }
+.converge__target { align-self: center; font-family: var(--display); font-size: 1.8rem; line-height: 1.1; padding-left: 1rem; border-left: 3px solid var(--accent); }
 .converge__target span { display: block; font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.3rem; opacity: 0.8; }
 .converge p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.35; margin: 0; max-width: 52ch; }
 @media (max-width: 760px) {
@@ -167,7 +167,7 @@
   background: #f8f1df; color: #3a2c1d; box-shadow: 0 4px 10px rgba(0,0,0,0.25); transform: rotate(-1.5deg);
 }
 .dossier__label-years { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: #8a4a2a; }
-.dossier__label-title { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.1; }
+.dossier__label-title { font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.1; }
 .dossier__label-role { font-size: 0.8rem; font-weight: 600; opacity: 0.75; }
 .dossier__band { position: absolute; z-index: 2; top: 0; bottom: 0; right: 12%; width: 14px; background: linear-gradient(90deg, #2a1d14, #4a3424 50%, #2a1d14); box-shadow: 0 0 6px rgba(0,0,0,0.4); }
 .dossier__cover-back { transform: rotateY(180deg); background: var(--paper); box-shadow: inset -30px 0 36px -28px rgba(60, 40, 20, 0.5); }
@@ -289,3 +289,51 @@
 @media (max-width: 900px) { .dossier { width: 100vw; } }
 .dossier__photo { margin: 0; padding: 7px 7px 7px; background: #fffaf0; box-shadow: 0 8px 18px rgba(60, 40, 20, 0.2); transform: rotate(-1.2deg); max-width: 19rem; }
 .dossier__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---------- Ronda 7: pàgines sense buits ---------- */
+/* pàgina esquerra: la frase va just després de la línia de temps (sense forat al mig) */
+.dossier__pull { margin: clamp(0.25rem, 1vh, 0.75rem) 0 0; }
+/* imatge sota el text del context, centrada i omplint la pàgina */
+.dossier__sheets { display: flex; flex-direction: column; }
+.dossier__sheet[data-on='true'] { flex: 1 0 auto; }
+#sheet-context[data-on='true'] { grid-template-rows: auto auto 1fr; }
+#sheet-learn[data-on='true']:has(.lcards) { grid-template-rows: auto 1fr; }
+.lcards { grid-auto-rows: 1fr; align-content: stretch; }
+@media (max-width: 900px) { .dossier__sheets { display: block; } .lcards { grid-auto-rows: auto; } }
+.dossier__photo { justify-self: center; width: 100%; max-width: none; display: flex; flex-direction: column; gap: 0.5rem; min-height: 14rem; transform: rotate(-0.6deg); padding: 7px; }
+.dossier__photo img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.dossier__photo figcaption { text-align: center; font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: #6e5638; padding: 0.1rem 0 0.2rem; }
+.dossier--masia .dossier__photo { background: #3a342d; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.dossier--masia .dossier__photo figcaption { color: #cfc2aa; }
+.dossier__photo--esplai { max-width: 30rem; min-height: 16rem; }
+@media (max-width: 900px) { .dossier__photo { min-height: 0; } .dossier__photo img { aspect-ratio: 3 / 2; height: auto; flex: none; } }
+
+/* «Què em va aportar?» del menjador: targetes amb icona en lloc d'una llista */
+.lcards { list-style: none; margin: 0; padding: 0.2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.lcard { position: relative; display: grid; grid-template-columns: 2.9rem 1fr; grid-template-rows: auto 1fr; column-gap: 0.85rem; align-items: start; padding: 1rem 1rem 1.05rem; background: #fffdf6; border: 1px solid rgba(92, 100, 71, 0.18); border-radius: 12px; box-shadow: 0 6px 16px rgba(60, 64, 40, 0.08); }
+.lcard__icon { grid-row: 1 / span 2; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; background: rgba(92, 100, 71, 0.12); color: var(--accent); }
+.lcard__icon svg { width: 1.7rem; height: 1.7rem; }
+.lcard__n { font-family: var(--display); font-size: 0.95rem; color: var(--terracotta); line-height: 1; margin-bottom: 0.3rem; }
+.lcard__t { font-family: var(--serif); font-size: 1.02rem; line-height: 1.4; text-wrap: pretty; }
+@media (max-width: 560px) { .lcards { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .dossier__pull { margin-top: 1.5rem; } }
+/* La Masia: aprenentatges en targetes (fosc) */
+.lcards--plain .lcard { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.lcards--plain .lcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.lcards--plain .lcard__n { font-size: 1.5rem; margin-bottom: 0.45rem; }
+.dossier--masia .lcard { background: rgba(241, 234, 219, 0.06); border-color: rgba(241, 234, 219, 0.14); box-shadow: none; }
+.dossier--masia .lcard__n { color: var(--accent); }
+/* Foto del context: sota el text quan hi ha alçada; a dalt, com a capçalera, quan la pàgina és baixa */
+@media (min-width: 901px) {
+  .dossier__sheets { container-type: size; container-name: sheets; }
+  #sheet-context .dossier__photo { order: 0; }
+  @container sheets (max-height: 600px) {
+    #sheet-context[data-on='true'] { grid-template-rows: none; }
+    #sheet-context .dossier__photo { order: -1; flex: none; min-height: 0; height: clamp(10.5rem, 34cqh, 15rem); max-width: none; }
+    #sheet-context > .dossier__h { order: -2; }
+  }
+}
+.lcards.lcards--plain { grid-auto-rows: auto; gap: 0.6rem; }
+.lcards--plain .lcard { padding: 0.75rem 0.95rem 0.8rem; }
+.lcards--plain .lcard__n { font-size: 1.2rem; margin-bottom: 0.25rem; }
+.lcards--plain .lcard__t { font-size: 0.98rem; }

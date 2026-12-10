@@ -107,8 +107,8 @@ export default function Exterior() {
             </button>
             {/* Rajola amb el nom de la casa, com a les masies */}
             <span className="house-tile" aria-hidden="true">
-              <span className="house-tile__small">Ca l'</span>
-              <span className="house-tile__name">Oriol</span>
+              <span className="house-tile__small">Ca</span>
+              <span className="house-tile__name">l'Oriol</span>
             </span>
             <span className="door-cue" aria-hidden="true">
               <span className="door-cue__text">{t.exterior.knock}</span>

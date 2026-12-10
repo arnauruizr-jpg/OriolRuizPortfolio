@@ -61,7 +61,7 @@
 }
 .shelf3d__frame { position: absolute; inset: 8%; border: 1.5px solid var(--gold); border-radius: 3px; opacity: 0.8; }
 .shelf3d__num { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
-.shelf3d__title { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.08; max-width: 9ch; }
+.shelf3d__title { font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.08; max-width: 9ch; }
 .shelf3d__sub { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
 .shelf3d__spine { position: absolute; top: 0; bottom: 0; left: 0; width: 28px; transform-origin: 0 50%; transform: rotateY(90deg) translateX(-14px); background: var(--leather); filter: brightness(0.7); }
 .shelf3d__pages { position: absolute; top: 3%; bottom: 3%; right: 0; width: 26px; transform-origin: 100% 50%; transform: rotateY(90deg) translateX(13px) translateZ(0); background: repeating-linear-gradient(90deg, #f3ead3 0 2px, #ddd0b0 2px 3px); }
@@ -93,7 +93,7 @@
 .lifebook__toc button { width: 100%; display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: baseline; gap: 0.5rem; padding: 0.7rem 0.25rem; min-height: 44px; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.25s, padding 0.25s; }
 .lifebook__toc button:hover, .lifebook__toc button:focus-visible { background: rgba(196, 160, 102, 0.16); padding-left: 0.7rem; }
 .lifebook__toc .n { font-family: var(--serif); font-style: italic; color: var(--terracotta-text); }
-.lifebook__toc .t { font-family: var(--serif); font-size: 1.2rem; }
+.lifebook__toc .t { font-family: var(--display); font-size: 1.2rem; }
 .lifebook__toc .p { font-family: var(--serif); font-style: italic; color: var(--charcoal-soft); font-size: 0.95rem; }
 .book-text { margin-top: 1.75rem; max-width: 40rem; }
 .book-text summary { cursor: pointer; font-weight: 600; font-size: var(--step--1); color: var(--olive-text); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
@@ -103,3 +103,10 @@
 .book-text__body dt { font-weight: 700; margin-top: 0.6rem; }
 .book-text__body dd { margin: 0; }
 @media (max-width: 820px) { .lifebook__grid { grid-template-columns: 1fr; } .lifebook__shelf { max-width: 15rem; } }
+
+/* Ronda 7: la targeta del títol, ben enquadrada a la paret buida (sense tapar la finestra) */
+@media (min-aspect-ratio: 1/1) {
+  .bedroom .room-hero__copy { left: 50%; transform: translateX(-52%); top: calc(var(--header-h) + clamp(2rem, 13vh, 8rem)); width: max-content; max-width: min(36rem, 46vw); }
+  .bedroom .room-hero__copy .display { white-space: nowrap; font-size: clamp(2.6rem, 1.6rem + 3vw, 4.6rem); }
+  .bedroom .room-hero__hint { max-width: 30ch; }
+}

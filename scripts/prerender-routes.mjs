@@ -11,7 +11,7 @@ let template = await readFile(join(dist, 'index.html'), 'utf8');
 // Precàrrega de les tipografies principals (subconjunt llatí) per evitar salts de text
 {
   const { readdir } = await import('node:fs/promises');
-  const fonts = (await readdir(join(dist, 'assets'))).filter((f) => /^(cormorant-garamond-latin-wght-normal|manrope-latin-wght-normal)-.*\.woff2$/.test(f));
+  const fonts = (await readdir(join(dist, 'assets'))).filter((f) => /^(dm-serif-display-latin-400-normal|lora-latin-wght-normal|nunito-sans-latin-wght-normal)-.*\.woff2$/.test(f));
   const links = fonts.map((f) => `<link rel="preload" href="${BASE}assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
   template = template.replace('</head>', `    ${links}\n  </head>`);
 }

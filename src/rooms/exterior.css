@@ -101,7 +101,7 @@
 /* ---------- Rajola amb el nom (detall de masia) ---------- */
 .house-tile {
   --fw: max(100vw, 160svh);
-  position: absolute; left: 69.6%; top: 64.6%; width: 4.4%; aspect-ratio: 1; z-index: 1; pointer-events: none;
+  position: absolute; left: 69.3%; top: 64.4%; width: 5%; aspect-ratio: 1; z-index: 1; pointer-events: none;
   display: grid; place-content: center; text-align: center; line-height: 1; color: #1f4f8a;
   background: radial-gradient(circle at 35% 30%, #fffdf6, #f1ead8 70%, #e2d7bd);
   border-radius: 3px; box-shadow: 0 2px 4px rgba(50, 30, 10, 0.45), inset 0 0 0 calc(var(--fw) * 0.0018) #2a5f9e, inset 0 0 0 calc(var(--fw) * 0.003) #f6f0e0, inset 0 0 0 calc(var(--fw) * 0.0036) #2a5f9e;
@@ -109,6 +109,6 @@
 }
 .house-tile::before, .house-tile::after { content: '❀'; position: absolute; font-size: calc(var(--fw) * 0.0055); color: #2a5f9e; }
 .house-tile::before { top: 7%; left: 9%; } .house-tile::after { bottom: 7%; right: 9%; }
-.house-tile__small { font-family: var(--serif); font-style: italic; font-size: calc(var(--fw) * 0.0062); }
-.house-tile__name { font-family: var(--serif); font-weight: 600; font-size: calc(var(--fw) * 0.0098); letter-spacing: -0.01em; }
+.house-tile__small { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--fw) * 0.0072); }
+.house-tile__name { font-family: var(--display); font-size: calc(var(--fw) * 0.0094); letter-spacing: 0; white-space: nowrap; margin-top: 0.1em; }
 @media (max-aspect-ratio: 1/1) { .house-tile { --fw: max(112vw, calc(112svh * 1.6)); } }

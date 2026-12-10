@@ -72,7 +72,7 @@
 .bv-cover__front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0.35; background-image: radial-gradient(rgba(0,0,0,0.25) 1px, transparent 1.4px); background-size: 4px 4px; mix-blend-mode: multiply; }
 .bv-cover__frame { position: absolute; inset: 7%; border: 2px solid var(--gold); border-radius: 4px; opacity: 0.85; }
 .bv-cover__sub { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-.bv-cover__title { font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.05; max-width: 10ch; text-shadow: 0 1px 0 rgba(0,0,0,0.3); }
+.bv-cover__title { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.05; max-width: 10ch; text-shadow: 0 1px 0 rgba(0,0,0,0.3); }
 .bv-cover__orn { color: var(--gold); font-size: 1.3rem; }
 .bv-cover__author { font-family: var(--serif); font-style: italic; color: var(--gold); }
 .bv-cover__back { transform: rotateY(180deg); background: linear-gradient(90deg, #efe4c8, #f6eedb); box-shadow: inset -20px 0 30px -20px rgba(80, 50, 20, 0.4); }
@@ -143,3 +143,30 @@
 .bv-vignette { object-position: center 38%; }
 .bv-page--text .bv-vignette { height: 12rem; }
 .bv-book[data-single] .bv-page--text .bv-vignette { height: 9rem; }
+
+/* ---------- Ronda 7: pàgines plenes (text + foto que omple la resta) ---------- */
+.bv-text--fill { height: 100%; display: flex; flex-direction: column; }
+.bv-text--fill.bv-text--end { justify-content: flex-start; }
+.bv-fill { flex: 1 1 0; min-height: 9rem; margin: 0.6rem 0 0.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.bv-fill__frame { flex: 1 1 0; min-height: 0; position: relative; padding: 7px; background: #fffaf0; box-shadow: 0 1px 0 rgba(120, 90, 40, 0.25), 0 10px 22px rgba(80, 50, 20, 0.18); transform: rotate(-0.5deg); }
+.bv-page:nth-child(2) .bv-fill__frame { transform: rotate(0.5deg); }
+.bv-fill__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bv-fill figcaption { text-align: center; font-family: var(--serif); font-style: italic; color: #6e5638; font-size: 0.95rem; padding-bottom: 0.6rem; }
+.bv-fill figcaption::before { content: '— '; color: #a0703a; }
+.bv-text--fill .bv-items { gap: 0.9rem; }
+.bv-text--end .bv-action { margin: 0.6rem 0 0.4rem; }
+.bv-book[data-single] .bv-fill { min-height: 11rem; }
+.bv-items dt, .bv-contents__t { font-family: var(--display); font-weight: 400; }
+.bv-text .bv-eyebrow { font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.18em; margin-bottom: 0.7rem; }
+.bv-inset { float: right; width: 44%; margin: 0.35rem 0 0.8rem 1.1rem; padding: 6px 6px 0; background: #fffaf0; box-shadow: 0 8px 18px rgba(80, 50, 20, 0.18); transform: rotate(1.2deg); shape-outside: margin-box; }
+.bv-inset img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.bv-inset figcaption { text-align: center; font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: #6e5638; padding: 0.35rem 0 0.4rem; }
+.bv-page--chapter .bv-text:has(.bv-inset) > p:last-child::after { clear: both; }
+.bv-page--chapter .bv-text:has(.bv-inset) .bv-drop::first-letter { font-size: 3.2em; }
+.bv-text:has(.bv-inset) > p:last-child::after { display: none; }
+.bv-trail { list-style: none; margin: auto 0 0.6rem; padding: 1.1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; border-top: 1px dashed rgba(160, 112, 58, 0.45); }
+.bv-trail::before { content: ''; position: absolute; left: 16.6%; right: 16.6%; top: calc(1.1rem + 1.25rem); height: 2px; background: repeating-linear-gradient(90deg, #a0703a 0 8px, transparent 8px 14px); }
+.bv-trail li { position: relative; display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.bv-trail__dot { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: #fffaf0; border: 2px solid #a0703a; color: #8a4a2a; font-family: var(--display); font-size: 1rem; box-shadow: 0 4px 10px rgba(80, 50, 20, 0.15); position: relative; }
+.bv-trail li:last-child .bv-trail__dot { background: #8a4a2a; color: #fffaf0; }
+.bv-trail__t { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #6e5638; line-height: 1.3; }
