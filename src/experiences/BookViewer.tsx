@@ -15,6 +15,10 @@ export interface Page {
   inset?: string;
   /** Petit camí il·lustrat al peu de la pàgina (etapes en ordre). */
   trail?: string[];
+  /** Bloc final de la pàgina (p. ex. l'epíleg) sota el contingut principal. */
+  after?: { eyebrow?: string; title?: string; body?: string };
+  /** Lletra una mica més petita perquè un capítol llarg càpiga en una pàgina. */
+  compact?: boolean;
   /** Botó final (p. ex. anar al despatx). */
   action?: ReactNode;
 }
@@ -56,7 +60,7 @@ function PageView({ p, n, onJump }: { p?: Page; n: number; onJump: (page: number
     </nav>
   );
   else inner = (
-    <div className={`bv-text${p.kind === 'end' ? ' bv-text--end' : ''}${p.fill || p.trail ? ' bv-text--fill' : ''}`}>
+    <div className={`bv-text${p.kind === 'end' ? ' bv-text--end' : ''}${p.fill || p.trail ? ' bv-text--fill' : ''}${p.compact ? ' bv-text--compact' : ''}${p.after ? ' bv-text--after' : ''}`}>
       {p.img ? <img className="bv-vignette" src={p.img} alt="" loading="lazy" decoding="async" /> : null}
       {p.eyebrow ? <p className="bv-eyebrow">{p.eyebrow}</p> : null}
       {p.title ? <h4>{p.title}</h4> : null}
@@ -72,12 +76,19 @@ function PageView({ p, n, onJump }: { p?: Page; n: number; onJump: (page: number
           {p.items.map((it) => <div key={it.title || it.text}>{it.title ? <dt>{it.n ? <span>{it.n}</span> : null}{it.title}</dt> : null}{it.text ? <dd>{it.text}</dd> : null}</div>)}
         </dl>
       ) : null}
-      {p.action ? <div className="bv-action">{p.action}</div> : null}
       {p.trail ? (
-        <ol className="bv-trail" aria-hidden="true">
-          {p.trail.map((st, i) => <li key={st}><span className="bv-trail__dot">{['I', 'II', 'III', 'IV'][i]}</span><span className="bv-trail__t">{st}</span></li>)}
+        <ol className="bv-trail" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${p.trail.length}, 1fr)` }}>
+          {p.trail.map((st, i) => <li key={st}><span className="bv-trail__dot">{['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</span><span className="bv-trail__t">{st}</span></li>)}
         </ol>
       ) : null}
+      {p.after ? (
+        <div className="bv-after">
+          {p.after.eyebrow ? <p className="bv-eyebrow">{p.after.eyebrow}</p> : null}
+          {p.after.title ? <h4>{p.after.title}</h4> : null}
+          {p.after.body ? <p>{p.after.body}</p> : null}
+        </div>
+      ) : null}
+      {p.action ? <div className="bv-action">{p.action}</div> : null}
       {p.fill ? (
         <figure className="bv-fill">
           <span className="bv-fill__frame"><img src={p.fill} alt="" loading="lazy" decoding="async" style={p.fillPos ? { objectPosition: p.fillPos } : undefined} /></span>

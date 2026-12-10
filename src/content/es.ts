@@ -95,6 +95,7 @@ const es: SiteContent = {
     capPrestatgeria: 'Mi formación',
     capMasia: 'La Masia · Centre de Formació Oriol Tort',
     capMenjador: 'El comedor escolar (ilustración)',
+    capMuntanya: 'La montaña',
     capDespatx: 'El trabajo con personas',
     fileOf: 'Expediente',
     duration: 'Duración',
