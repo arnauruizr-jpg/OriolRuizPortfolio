@@ -337,3 +337,56 @@
 .lcards--plain .lcard { padding: 0.75rem 0.95rem 0.8rem; }
 .lcards--plain .lcard__n { font-size: 1.2rem; margin-bottom: 0.25rem; }
 .lcards--plain .lcard__t { font-size: 0.98rem; }
+
+/* ---------- Ronda 8 ---------- */
+/* Línia del recorregut: el nom de l'etapa té la seva pròpia fila i ja no trepitja les barres */
+.minitl__label { position: relative; height: 1.05rem; }
+.minitl__tag2 { position: absolute; top: 0; white-space: nowrap; font-size: 0.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.03em; }
+.minitl__track { height: 34px; padding-top: 0; }
+.minitl__bar { margin-top: 4px; }
+
+/* Fotos senceres (sense retallar), amb passe-partout */
+.dossier__photo img { object-fit: contain; background: #f3ead8; }
+.dossier--masia .dossier__photo img { background: #2f2a24; }
+.dossier--nexes .dossier__photo { background: #fbfcfa; }
+.dossier--nexes .dossier__photo img { background: #e9ece7; }
+@media (min-width: 901px) {
+  @container sheets (max-height: 600px) {
+    #sheet-context .dossier__photo { height: clamp(12rem, 42cqh, 17rem); }
+  }
+}
+@media (max-width: 900px) { .dossier__photo img { aspect-ratio: auto; max-height: 60vh; } }
+
+/* Aprenentatges de l'esplai: les notes omplen la pàgina */
+#sheet-learn[data-on='true']:has(.stickers) { grid-template-rows: auto 1fr; }
+.stickers { grid-auto-rows: 1fr; align-content: stretch; }
+.stickers li { display: flex; align-items: center; }
+.stickers li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 60%; }
+@media (max-width: 900px) { .stickers { grid-auto-rows: auto; } .stickers li:last-child:nth-child(odd) { width: auto; justify-self: stretch; } }
+
+/* «Què significa»: el camí de les quatre etapes omple la pàgina i explica on porta cada una */
+#sheet-sense[data-on='true'] { grid-template-rows: auto auto 1fr auto; }
+.journey { list-style: none; margin: 0; padding: 1.4rem 0 0.4rem; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; align-self: center; }
+.journey::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: calc(1.4rem + 9px); border-top: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent); }
+.journey li { position: relative; display: grid; justify-items: center; text-align: center; gap: 0.3rem; padding: 0 0.3rem; }
+.journey__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); position: relative; z-index: 1; }
+.journey li.is-past .journey__dot { background: color-mix(in srgb, var(--accent) 45%, var(--paper)); border-color: var(--accent); }
+.journey li.is-here .journey__dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent); animation: journey-pulse 2.4s ease-in-out infinite; }
+@keyframes journey-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent); } }
+.journey__year { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--accent); }
+.journey__role { font-size: 0.82rem; line-height: 1.25; font-weight: 600; opacity: 0.6; }
+.journey li.is-here .journey__role { opacity: 1; font-family: var(--display); font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .journey li.is-here .journey__dot { animation: none; } }
+@media (max-width: 560px) { .journey__role { font-size: 0.72rem; } }
+.dossier__skills li { font-size: 0.95rem; padding: 0.4rem 0.9rem; }
+/* La foto s'adapta a la seva proporció real: es veu sencera i sense franges buides */
+@media (min-width: 901px) {
+  .dossier__photo, .dossier__photo--esplai { display: block; width: fit-content; max-width: 100%; min-height: 0; justify-self: center; align-self: start; flex: none; }
+  .dossier__photo img { display: block; flex: none; width: auto; max-width: 100%; height: clamp(13rem, 40cqh, 19rem); object-fit: contain; background: none; }
+  .dossier__photo figcaption { padding-top: 0.45rem; }
+  @container sheets (max-height: 600px) {
+    #sheet-context .dossier__photo { height: auto; }
+    #sheet-context .dossier__photo img { height: clamp(12rem, 44cqh, 17rem); }
+  }
+}
+@media (max-width: 900px) { .dossier__photo img { width: 100%; height: auto; max-height: none; background: none; } }
