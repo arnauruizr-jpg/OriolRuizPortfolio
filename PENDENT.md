@@ -16,3 +16,5 @@
 - [ ] Foto del grup de l'esplai (foulard de Fajmacor): s'han pixelat totes les cares menys la del noi de samarreta lila, que s'ha suposat que és l'Oriol. Cal confirmar-ho
 - [ ] Ronda 7: la imatge del menjador és una il·lustració pintada (generada). La de La Masia ja és una foto real (enviada per l'Arnau)
 - [ ] Foulard de Fajmacor: s'ha pintat blau cel segons la foto de l'esplai. Confirmar color o escut si en té un de concret
+- [ ] Ronda 8: la foto del Programa Nexes (fulletó a les mans) l'ha proposada l'Oriol al PDF «PORTFOLI NOUUU». Confirmar que es pot publicar (sembla una foto de la Diputació)
+- [ ] Ronda 8: les targetes del jardí de muntanya, família i cuina fan servir un fragment de la mateixa pintura del jardí

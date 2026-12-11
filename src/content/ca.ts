@@ -94,6 +94,7 @@ const ca: SiteContent = {
     capOlivera: 'Les meves arrels',
     capPrestatgeria: 'La meva formació',
     capMasia: 'La Masia · Centre de Formació Oriol Tort',
+    capNexes: 'Programa Nexes · Diputació de Barcelona',
     capMenjador: 'El menjador escolar (il·lustració)',
     capMuntanya: 'La muntanya',
     capDespatx: 'El treball amb persones',
