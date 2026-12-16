@@ -386,7 +386,7 @@
   .dossier__photo figcaption { padding-top: 0.45rem; }
   @container sheets (max-height: 600px) {
     #sheet-context .dossier__photo { height: auto; }
-    #sheet-context .dossier__photo img { height: clamp(12rem, 44cqh, 17rem); }
+    #sheet-context .dossier__photo img { height: clamp(7.5rem, 36cqh, 17rem); }
   }
 }
 @media (max-width: 900px) { .dossier__photo img { width: 100%; height: auto; max-height: none; background: none; } }

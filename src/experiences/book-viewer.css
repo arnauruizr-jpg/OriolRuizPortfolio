@@ -185,3 +185,15 @@
 .bv-trail[style*='repeat(5'] .bv-trail__dot { width: 2.2rem; height: 2.2rem; font-size: 0.9rem; }
 .bv-trail[style*='repeat(5']::before { top: calc(1.1rem + 1.1rem); }
 .bv-text .bv-eyebrow { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---------- Ronda 9 ---------- */
+/* Valors (5 passos): les etiquetes no s'enganxen; en pantalla estreta, en minúscula i partides */
+.bv-trail__t { padding: 0 0.15rem; }
+.bv-trail[style*='repeat(5'] .bv-trail__t { text-transform: none; letter-spacing: 0; font-size: 0.7rem; font-weight: 600; overflow-wrap: normal; hyphens: manual; }
+.bv-book[data-single] .bv-trail[style*='repeat(5'] .bv-trail__t { display: none; }
+/* Pàgina única (mòbil): si el text continua, una boira de paper al peu indica que es pot desplaçar */
+.bv-book[data-single] .bv-page--text::after, .bv-book[data-single] .bv-page--chapter::after {
+  content: ''; display: block; position: sticky; bottom: -2.4rem; height: 4rem; margin: 0 -1.3rem -4rem; pointer-events: none;
+  background: linear-gradient(rgba(248, 240, 220, 0), #f6eed9 80%);
+}
+.bv-book[data-single] .bv-folio { display: none; } /* el comptador de sota ja diu la pàgina */
