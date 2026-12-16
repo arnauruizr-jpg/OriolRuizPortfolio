@@ -11,6 +11,7 @@ import './hall.css';
 
 type Door = keyof typeof HALL_DOORS;
 const ORDER: Door[] = ['habitacio', 'despatx', 'jardi'];
+const ROOM_ART: Record<Door, string> = { habitacio: 'bedroom', despatx: 'office', jardi: 'garden' };
 /** Partícules de pols dins la llum: [x%, y%, retard s, durada s] */
 const MOTES: [number, number, number, number][] = Array.from({ length: 34 }, (_, i) => {
   const r = (n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -41,7 +42,7 @@ export default function Hall() {
   // Arribada des de la porta principal: la llum del llindar s'esvaeix
   useEffect(() => {
     if (arrival.fromDoor && !prefersReducedMotion()) {
-      gsap.fromTo(frame.current, { scale: 1.18, filter: 'brightness(1.6)' }, { scale: 1, filter: 'brightness(1)', duration: 1.4, ease: 'power2.out', clearProps: 'filter' });
+      gsap.fromTo(frame.current, { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'power2.out' });
     }
     arrival.fromDoor = false;
   }, []);
@@ -51,17 +52,40 @@ export default function Hall() {
     if (prefersReducedMotion()) { navigate({ room: door }, { transition: 'none' }); return; }
     setGoing(door);
     setActive(door);
-    const b = box(door);
-    gsap.timeline({ onComplete: () => navigate({ room: door }, { transition: 'enter' }) })
-      .set(frame.current, { transformOrigin: `${b.cx}% ${b.cy}%` })
-      .to(`.hall-glow-door--${door}`, { opacity: 1, scale: 1.04, duration: 0.5, ease: 'power2.out' }, 0)
-      .to(frame.current, { scale: 1.08, duration: 0.45, ease: 'power1.out' }, 0)
-      .to(frame.current, { scale: 3.2, duration: 0.95, ease: 'power3.in' }, 0.4)
-      .to('.hall-flash', { opacity: 1, duration: 0.4, ease: 'power1.in' }, 1.0);
+    const f = frame.current!;
+    const q = gsap.utils.selector(f);
+    const portal = q(`.hall-portal--${door}`)[0] as HTMLElement;
+    const r = portal.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    // la càmera acaba amb el buit de la porta omplint tota la pantalla
+    const S = (vw / r.width) * 1.04;
+    const fr = f.getBoundingClientRect();
+    const ox = r.left + r.width / 2 - fr.left, oy = r.top + r.height / 2 - fr.top;
+    const fit = Math.max(1, (vh * 1.6) / vw);
+    const L = q(`.hall-portal--${door} .hall-leaf--l`), R = q(`.hall-portal--${door} .hall-leaf--r`);
+    const room = q(`.hall-portal--${door} .hall-portal__room`);
+    gsap.timeline({ onComplete: () => navigate({ room: door }, { transition: 'door' }) })
+      .set(f, { transformOrigin: `${ox}px ${oy}px` })
+      .set([...L, ...R], { filter: 'brightness(1)' })
+      .to(q('.hall-label, .hall-motes, .hall-rays'), { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0)
+      .to(`.hall-glow-door--${door}`, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0)
+      // el pany cedeix i les fulles s'obren cap endins
+      .to(L, { rotateY: 4, duration: 0.16, ease: 'power2.out' }, 0.1)
+      .to(R, { rotateY: -4, duration: 0.16, ease: 'power2.out' }, 0.13)
+      .to(L, { rotateY: 104, filter: 'brightness(0.45)', duration: 1.25, ease: 'power3.inOut' }, 0.3)
+      .to(R, { rotateY: -104, filter: 'brightness(0.45)', duration: 1.25, ease: 'power3.inOut' }, 0.36)
+      .fromTo(q(`.hall-portal--${door} .hall-portal__light`), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'power1.out' }, 0.35)
+      .to(`.hall-glow-door--${door}`, { opacity: 0, duration: 0.6, ease: 'power1.in' }, 1.0)
+      // la càmera s'acosta i travessa el llindar
+      .to(f, { scale: 1.06, duration: 0.9, ease: 'power1.inOut' }, 0.2)
+      .to(f, { x: `+=${vw / 2 - (r.left + r.width / 2)}`, y: `+=${vh / 2 - (r.top + r.height / 2)}`, scale: S, duration: 1.25, ease: 'power3.inOut' }, 1.0)
+      .fromTo(room, { scale: (1.6 * r.height) / r.width }, { scale: fit, duration: 1.25, ease: 'power3.inOut' }, 1.0)
+      .to(q(`.hall-portal--${door} .hall-portal__light`), { opacity: 0, duration: 0.8, ease: 'power1.in' }, 1.4)
+      .to([...L, ...R], { opacity: 0, duration: 0.5, ease: 'power1.in' }, 1.35);
   };
 
   return (
-    <div className="hall" data-active={active ?? undefined}>
+    <div className="hall" data-active={active ?? undefined} data-going={going ?? undefined}>
       <h1 className="visually-hidden">{t.ui.houseName} — {t.ui.hall}</h1>
       <div className="stage" ref={stage}>
         <div className="stage__frame" ref={frame}>
@@ -70,6 +94,30 @@ export default function Hall() {
           <div className="hall-motes" aria-hidden="true">
             {MOTES.map((m, i) => <span key={i} style={{ left: `${m[0]}%`, top: `${m[1]}%`, animationDelay: `${m[2]}s`, animationDuration: `${m[3]}s` }} />)}
           </div>
+          {ORDER.map((door) => {
+            const b = box(door);
+            const pts = HALL_DOORS[door];
+            const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+            const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+            const double = door !== 'habitacio';
+            const leaf = (side: 'l' | 'r') => {
+              const lx = side === 'r' && double ? (x0 + x1) / 2 : x0;
+              const lw = double ? (x1 - x0) / 2 : x1 - x0;
+              return (
+                <span className={`hall-leaf hall-leaf--${side}`} style={{ left: `${((lx - x0) / (x1 - x0)) * 100}%`, width: `${(lw / (x1 - x0)) * 100}%` }}>
+                  <img src={`${BASE}assets/hall/hall.webp`} alt="" style={{ left: `${(-lx / lw) * 100}%`, top: `${(-y0 / (y1 - y0)) * 100}%`, width: `${(1600 / lw) * 100}%`, height: `${(1000 / (y1 - y0)) * 100}%` }} />
+                </span>
+              );
+            };
+            return (
+              <div key={door} className={`hall-portal hall-portal--${door}`} style={{ ...b.style }} aria-hidden="true">
+                <img className="hall-portal__room" src={`${BASE}assets/rooms/${ROOM_ART[door]}.webp`} alt="" decoding="async" />
+                <span className="hall-portal__light" />
+                {leaf('l')}
+                {double ? leaf('r') : null}
+              </div>
+            );
+          })}
           <svg className="hall-glows" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <filter id="hall-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>

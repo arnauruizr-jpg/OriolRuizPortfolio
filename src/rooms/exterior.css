@@ -112,3 +112,4 @@
 .house-tile__small { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(var(--fw) * 0.0072); }
 .house-tile__name { font-family: var(--display); font-size: calc(var(--fw) * 0.0094); letter-spacing: 0; white-space: nowrap; margin-top: 0.1em; }
 @media (max-aspect-ratio: 1/1) { .house-tile { --fw: max(112vw, calc(112svh * 1.6)); } }
+.door__interior img { object-fit: cover; object-position: 50% 62%; }

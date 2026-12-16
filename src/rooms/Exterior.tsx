@@ -19,7 +19,7 @@ export default function Exterior() {
 
   const goHall = () => {
     arrival.fromDoor = true;
-    navigate({ room: 'casa' }, { transition: 'fade' });
+    navigate({ room: 'casa' }, { transition: 'door' });
   };
 
   const enter = () => {
@@ -52,7 +52,8 @@ export default function Exterior() {
       .to(q('.exterior-vignette'), { opacity: 1, duration: 1.4, ease: 'power1.in' }, 1.1)
       // creuem el llindar
       .to(frame, { scale: 9, duration: 1.5, ease: 'power3.in' }, 1.45)
-      .to(q('.threshold-glow'), { opacity: 1, duration: 0.45, ease: 'power1.in' }, 2.55);
+      .to(q('.door__light'), { opacity: 0, duration: 0.8, ease: 'power1.in' }, 1.9)
+      .to(q('.exterior-vignette'), { opacity: 0, duration: 0.6, ease: 'power1.in' }, 2.2);
   };
 
   const skip = () => {
@@ -100,7 +101,7 @@ export default function Exterior() {
               aria-label={`${t.exterior.enter}: ${t.ui.houseName}`}
               disabled={entering}
             >
-              <span className="door__interior"><img src={img('door-interior')} alt="" /></span>
+              <span className="door__interior"><img src={`${BASE}assets/hall/hall.webp`} alt="" decoding="async" /></span>
               <span className="door__light" />
               <span className="door-leaf door-leaf--l"><img src={img('door-l')} alt="" /></span>
               <span className="door-leaf door-leaf--r"><img src={img('door-r')} alt="" /></span>
