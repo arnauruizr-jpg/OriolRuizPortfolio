@@ -405,3 +405,6 @@ html, body { overflow-x: clip; }
 .profile .eyebrow, p.eyebrow { text-align: left; hyphens: manual; }
 /* Plànol: amb la lletra nova els noms de les estances no toquen les parets */
 .plan-svg .label-serif { font-size: 13px; }
+/* Travessar una porta del rebedor: la sala nova apareix damunt de la imatge del llindar, sense fos a blanc */
+html[data-transition='door']::view-transition-old(root) { animation: none; }
+html[data-transition='door']::view-transition-new(root) { animation: vt-fade-in 0.55s ease-out both; }

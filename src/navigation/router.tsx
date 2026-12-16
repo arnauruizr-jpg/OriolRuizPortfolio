@@ -5,7 +5,7 @@ import type { Lang, RouteId, SiteContent } from '../content';
 import { BASE, href, parsePath, preferredLang, type Location } from '../utils/routes';
 import { prefersReducedMotion } from '../hooks/useReducedMotion';
 
-export type TransitionKind = 'enter' | 'leave' | 'fade' | 'none';
+export type TransitionKind = 'enter' | 'leave' | 'fade' | 'door' | 'none';
 
 interface NavOptions { lang?: Lang; replace?: boolean; transition?: TransitionKind; keepScroll?: boolean }
 
