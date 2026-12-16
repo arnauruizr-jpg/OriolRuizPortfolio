@@ -21,10 +21,10 @@
   --ochre: #c9a46a;
   --sun: #f2d9a6;
 
-  /* Títols: DM Serif Display · Frases i lectura llarga: Lora · Text i interfície: Nunito Sans */
-  --display: 'DM Serif Display', 'Lora Variable', Georgia, serif;
+  /* Títols: Playfair Display · Frases i lectura llarga: Lora · Text i interfície: Figtree */
+  --display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
   --serif: 'Lora Variable', Lora, Georgia, 'Times New Roman', serif;
-  --sans: 'Nunito Sans Variable', 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
@@ -336,3 +336,59 @@ html[data-transition='leave']::view-transition-new(root) { animation-name: vt-ar
   text-align: justify; hyphens: auto; -webkit-hyphens: auto;
 }
 .bv-quote p, .bv-title p, .bv-plate figcaption { text-align: center; hyphens: manual; }
+
+/* ============================================================
+   Ronda 8 (PORTFOLI NOUUU): tipografia, capçalera neta i títols integrats a la pintura
+   ============================================================ */
+h1, h2, h3, h4, .display { font-weight: 500; letter-spacing: -0.012em; }
+.display { font-weight: 600; letter-spacing: -0.02em; }
+.brand { font-weight: 600; }
+
+/* Capçalera sense vel blanc: només dues pastilles petites que no tapen la il·lustració */
+.site-header::before { display: none; }
+.site-header[data-solid='false'] .brand,
+.site-header[data-solid='false'] .header-nav {
+  background: rgba(250, 245, 234, 0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-radius: 999px; padding: 0 1rem; min-height: 40px; box-shadow: 0 4px 16px rgba(40, 28, 14, 0.14);
+}
+.site-header[data-solid='false'] .header-nav { padding: 0 0.6rem 0 1rem; }
+.site-header[data-solid='false'] .header-nav a, .site-header[data-solid='false'] .header-nav button.navlink,
+.site-header[data-solid='false'] .lang-switch button { min-height: 40px; }
+.site-header { padding-top: 0.5rem; }
+@media (max-width: 640px) { .site-header[data-solid='false'] .brand { padding: 0 0.8rem; } .site-header[data-solid='false'] .header-nav { padding: 0 0.4rem 0 0.8rem; } }
+
+/* Títol de cada estança: sense caixa, escrit sobre una boira de llum pintada */
+.room-hero__sprig { display: block; width: 7.5rem; height: auto; color: var(--olive); margin: 0.1rem 0 0.7rem -0.2rem; }
+.room-hero__copy .eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; }
+.room-hero__copy .eyebrow::before { content: ''; width: 2.2rem; height: 1px; background: currentColor; opacity: 0.7; }
+@media (min-aspect-ratio: 1/1) {
+  .room-hero__copy {
+    background: none; backdrop-filter: none; box-shadow: none; border-radius: 0;
+    padding: 1.6rem 2rem 1.8rem 0.4rem; isolation: isolate; max-width: min(34rem, 44vw);
+    animation: hero-copy-in 1.1s var(--ease-out) 0.15s backwards;
+  }
+  .room-hero__copy::before {
+    content: ''; position: absolute; z-index: -1; inset: -45% -38% -55% -60%; pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 46% at 42% 48%, rgba(250, 245, 234, 0.94), rgba(250, 245, 234, 0.82) 42%, rgba(250, 245, 234, 0.42) 70%, rgba(250, 245, 234, 0) 100%);
+    filter: blur(4px);
+  }
+  .room-hero__copy .display { font-size: clamp(3rem, 1.8rem + 3.6vw, 5.4rem); line-height: 0.98; margin: 0.45rem 0 0.2rem; text-shadow: 0 1px 0 rgba(255, 252, 244, 0.6); }
+  .room-hero__hint { font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem); line-height: 1.45; color: var(--charcoal); max-width: 30ch; margin: 0; }
+  .room-hero__copy .eyebrow { color: var(--olive-text); font-weight: 700; }
+}
+@keyframes hero-copy-in { from { opacity: 0; translate: 0 14px; filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { .room-hero__copy { animation: none !important; } }
+@media (max-aspect-ratio: 1/1) {
+  .room-hero__copy .display { font-size: 2.8rem; font-weight: 600; }
+  .room-hero__hint { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--charcoal-soft); }
+  .room-hero__sprig { width: 6rem; margin: 0.2rem 0 0.5rem; }
+}
+
+/* Justificat només en paràgrafs llargs; en textos curts o grans fa forats entre paraules */
+.lede, .prose p.lede, .g-card__text, .garden-card__text, .stickers li, .field__notes li, .lcard__t, .closing__next p {
+  text-align: left; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty;
+}
+
+.brand { white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 1.1rem; gap: 0.35rem; } .header-nav { gap: 0.4rem; } }

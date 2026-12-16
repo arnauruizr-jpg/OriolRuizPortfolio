@@ -70,13 +70,13 @@ export default function Garden() {
         <div className="g-fx g-fx--cuina" aria-hidden="true" style={pct(1420, 470, 160, 120)}>{[0, 1, 2].map((i) => <span key={i} />)}</div>
         {GARDEN_ITEMS.map((g) => (
           <Hotspot key={g.id} x={g.x} y={g.y} w={g.w} h={g.h} label={g[lang].title} onActivate={() => play(g.id)}>
-            <span className="g-tag">{g.icon} {g[lang].title}</span>
+            <span className="g-tag">{g[lang].title}</span>
           </Hotspot>
         ))}
       </RoomHero>
         {item ? (
-          <div className={`g-card${item.art ? ' g-card--art' : ''}`} role="dialog" aria-label={item[lang].title} key={item.id}>
-            {item.art ? <img className="g-card__art" src={`${BASE}assets/objectes/${item.art}.webp`} alt="" loading="lazy" /> : <span className="g-card__icon" aria-hidden="true">{item.icon}</span>}
+          <div className={`g-card g-card--art g-card--${item.artKind}`} role="dialog" aria-label={item[lang].title} key={item.id}>
+            <img className="g-card__art" src={`${BASE}assets/objectes/${item.art}.webp`} alt="" />
             <h2 className="g-card__title">{item[lang].title}</h2>
             <p className="g-card__text">{item[lang].text}</p>
             <button type="button" className="g-card__close" onClick={() => setOpen(null)} aria-label={t.ui.close}>✕</button>
@@ -92,7 +92,7 @@ export default function Garden() {
             {GARDEN_ITEMS.map((g) => (
               <li key={g.id}>
                 <button type="button" className="garden-card" onClick={() => { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); window.setTimeout(() => play(g.id), 450); }}>
-                  <span className="garden-card__icon" aria-hidden="true">{g.icon}</span>
+                  <span className={`garden-card__art garden-card__art--${g.artKind}`} aria-hidden="true"><img src={`${BASE}assets/objectes/${g.art}.webp`} alt="" loading="lazy" decoding="async" /></span>
                   <span className="garden-card__title">{g[lang].title}</span>
                   <span className="garden-card__text">{g[lang].text}</span>
                 </button>

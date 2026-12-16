@@ -60,39 +60,41 @@ export const SITE_URL = 'https://arnauruizr-jpg.github.io/OriolRuizPortfolio/';
  */
 export interface GardenItem {
   id: string; x: number; y: number; w: number; h: number; icon: string;
-  /** Objecte pintat opcional per a la targeta (public/assets/objectes/<art>.webp). Les fotos reals ja surten al llibre i als expedients. */
-  art?: string;
+  /** Objecte pintat per a la targeta (public/assets/objectes/<art>.webp): el mateix que es veu al jardí. */
+  art: string;
+  /** 'cut' = objecte retallat (fons transparent) · 'scene' = fragment de la pintura del jardí */
+  artKind: 'cut' | 'scene';
   ca: { title: string; text: string }; es: { title: string; text: string };
 }
 /** Aficions (indicades per l'Arnau; pendents que l'Oriol les revisi i les completi). Coordenades del marc 1600×1000. */
 export const GARDEN_ITEMS: GardenItem[] = [
   {
-    id: 'foulard', x: 745, y: 100, w: 128, h: 175, icon: '🧣', art: 'foulard',
+    id: 'foulard', x: 745, y: 100, w: 128, h: 175, icon: '🧣', art: 'foulard', artKind: 'cut',
     ca: { title: 'El foulard de Fajmacor', text: "El foulard com a insígnia. L'espai que em va fer créixer i ser la persona que soc avui dia. L'oportunitat de compartir amb els altres." },
     es: { title: 'El pañuelo de Fajmacor', text: 'El pañuelo como insignia. El espacio que me hizo crecer y ser la persona que soy hoy. La oportunidad de compartir con los demás.' },
   },
   {
-    id: 'maleta', x: 878, y: 668, w: 112, h: 107, icon: '🧳', art: 'maleta',
+    id: 'maleta', x: 878, y: 668, w: 112, h: 107, icon: '🧳', art: 'maleta', artKind: 'cut',
     ca: { title: 'La maleta', text: "Sempre al meu costat. La que m'ha permès conèixer altres cultures i realitats. Un viatge que mai s'atura." },
     es: { title: 'La maleta', text: 'Siempre a mi lado. La que me ha permitido conocer otras culturas y realidades. Un viaje que nunca se detiene.' },
   },
   {
-    id: 'futbol', x: 1312, y: 692, w: 86, h: 86, icon: '⚽',
+    id: 'futbol', x: 1312, y: 692, w: 86, h: 86, icon: '⚽', art: 'futbol', artKind: 'cut',
     ca: { title: 'El futbol', text: "La pilota sempre a prop. El futbol m'ensenya el mateix que la feina: ningú guanya sol, i l'equip es construeix cada dia." },
     es: { title: 'El fútbol', text: 'La pelota siempre cerca. El fútbol me enseña lo mismo que el trabajo: nadie gana solo, y el equipo se construye cada día.' },
   },
   {
-    id: 'muntanya', x: 1330, y: 280, w: 260, h: 140, icon: '⛰️',
+    id: 'muntanya', x: 1330, y: 280, w: 260, h: 140, icon: '⛰️', art: 'muntanya', artKind: 'scene',
     ca: { title: 'La muntanya', text: 'Caminar, pujar i mirar lluny. A la muntanya desconnecto i recupero la calma per tornar amb energia.' },
     es: { title: 'La montaña', text: 'Caminar, subir y mirar lejos. En la montaña desconecto y recupero la calma para volver con energía.' },
   },
   {
-    id: 'familia', x: 160, y: 612, w: 390, h: 170, icon: '🫶',
+    id: 'familia', x: 160, y: 612, w: 390, h: 170, icon: '🫶', art: 'familia', artKind: 'scene',
     ca: { title: 'La família', text: "El banc on tot comença. Passar temps amb la família és el que em fa tocar de peus a terra i d'on surten els meus valors." },
     es: { title: 'La familia', text: 'El banco donde todo empieza. Pasar tiempo con la familia es lo que me mantiene con los pies en el suelo y de donde salen mis valores.' },
   },
   {
-    id: 'cuina', x: 1395, y: 555, w: 205, h: 180, icon: '🍲',
+    id: 'cuina', x: 1395, y: 555, w: 205, h: 180, icon: '🍲', art: 'cuina', artKind: 'scene',
     ca: { title: 'La cuina', text: 'Cuinar amb temps i per als altres. Una taula parada és una de les millors maneres de compartir.' },
     es: { title: 'La cocina', text: 'Cocinar con calma y para los demás. Una mesa puesta es una de las mejores maneras de compartir.' },
   },

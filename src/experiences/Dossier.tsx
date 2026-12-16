@@ -45,7 +45,8 @@ const ICONS: ReactNode[] = [
 const VISUAL: Partial<Record<ExperienceId, { src: string; cap?: string; pos?: string }>> = {
   esplai: { src: 'esplai-grup', pos: 'center 30%' },
   menjador: { src: 'menjador', cap: 'capMenjador' },
-  masia: { src: 'masia', cap: 'capMasia', pos: 'center 42%' },
+  nexes: { src: 'nexes', cap: 'capNexes' },
+  masia: { src: 'masia', cap: 'capMasia' },
 };
 
 /** Esplai: àlbum documental amb notes enganxades. */
@@ -137,18 +138,36 @@ function MiniTimeline({ id, t }: { id: ExperienceId; t: SiteContent }) {
   return (
     <figure className="minitl" aria-hidden="true">
       <figcaption className="dossier__h">{t.ui.onTimeline}</figcaption>
+      <div className="minitl__label">
+        {(() => { const m = EXPERIENCES.find((q) => q.id === id)!; const l = pos(m.start); const r = m.end ? pos(m.end) : 100; const c = (l + r) / 2;
+          return <span className="minitl__tag2" style={c > 62 ? { right: `${100 - r}%` } : c < 30 ? { left: `${l}%` } : { left: `${c}%`, transform: 'translateX(-50%)' }}>{t.experiences[id].role}</span>; })()}
+      </div>
       <div className="minitl__track">
         {EXPERIENCES.map((m, i) => {
           const l = pos(m.start), r = m.end ? pos(m.end) + 100 / total : 100;
           return (
-            <span key={m.id} className={`minitl__bar${m.id === id ? ' is-this' : ''}${m.end ? '' : ' is-open'}`} style={{ left: `${l}%`, width: `${r - l}%`, top: `${[0, 1, 0, 1][i] * 12}px` }}>
-              {m.id === id ? <span className="minitl__tag" style={l > 50 ? { left: 'auto', right: 0 } : undefined}>{t.experiences[m.id].role}</span> : null}
-            </span>
+            <span key={m.id} className={`minitl__bar${m.id === id ? ' is-this' : ''}${m.end ? '' : ' is-open'}`} style={{ left: `${l}%`, width: `${r - l}%`, top: `${[0, 1, 0, 1][i] * 12}px` }} />
           );
         })}
       </div>
       <div className="minitl__scale">{[2017, 2019, 2021, 2023, 2025].map((y) => <span key={y} style={{ left: `${((y - Y0) / (Y1 - Y0)) * 100}%` }}>{y}</span>)}</div>
     </figure>
+  );
+}
+
+/** Camí de les quatre etapes: d'on ve i cap a on porta aquesta. */
+function Journey({ id, t }: { id: ExperienceId; t: SiteContent }) {
+  const here = EXPERIENCES.findIndex((m) => m.id === id);
+  return (
+    <ol className="journey" aria-label={t.ui.files}>
+      {EXPERIENCES.map((m, i) => (
+        <li key={m.id} className={i === here ? 'is-here' : i < here ? 'is-past' : 'is-next'}>
+          <span className="journey__dot" aria-hidden="true" />
+          <span className="journey__year">{m.start.slice(0, 4)}</span>
+          <span className="journey__role">{t.experiences[m.id].role}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -343,6 +362,7 @@ export default function Dossier({ id }: { id: ExperienceId }) {
               <section className="dossier__sheet" id="sheet-sense" role="tabpanel" aria-labelledby="tab-sense" data-on={tab === 2}>
                 <h3 className="dossier__h">{t.ui.significance}</h3>
                 {sheets.figure}
+                {id !== 'masia' ? <Journey id={id} t={t} /> : null}
                 <div className="dossier__skills">
                   <h3 className="dossier__h">{t.ui.skills}</h3>
                   <ul>{e.competencies.map((c) => <li key={c}>{t.competencies[c]}</li>)}</ul>

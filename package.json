@@ -11,9 +11,9 @@
     "bake": "node scripts/bake-art.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/lora": "^5.3.1",
-    "@fontsource-variable/nunito-sans": "^5.3.1",
-    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
