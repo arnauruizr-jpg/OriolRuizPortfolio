@@ -69,7 +69,7 @@ export default function Garden() {
         <div className="g-fx g-fx--familia" aria-hidden="true" style={pct(200, 520, 320, 160)}>{[0, 1, 2, 3, 4].map((i) => <span key={i}>♥</span>)}</div>
         <div className="g-fx g-fx--cuina" aria-hidden="true" style={pct(1420, 470, 160, 120)}>{[0, 1, 2].map((i) => <span key={i} />)}</div>
         {GARDEN_ITEMS.map((g) => (
-          <Hotspot key={g.id} x={g.x} y={g.y} w={g.w} h={g.h} label={g[lang].title} onActivate={() => play(g.id)}>
+          <Hotspot key={g.id} className={`g-spot--${g.id}`} x={g.x} y={g.y} w={g.w} h={g.h} label={g[lang].title} onActivate={() => play(g.id)}>
             <span className="g-tag">{g[lang].title}</span>
           </Hotspot>
         ))}
