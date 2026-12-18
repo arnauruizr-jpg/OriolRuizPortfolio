@@ -117,6 +117,8 @@
 @media (max-width: 420px) { .garden-card { grid-template-columns: 4.2rem 1fr; } .garden-card__art { width: 4.2rem; height: 4.2rem; } }
 /* El foulard ja no queda tapat per la capçalera: etiqueta una mica més avall */
 .garden .hotspot__label { font-size: 0.82rem; }
+/* El foulard penja just sota la vora de dalt: l'etiqueta va a sota perquè no quedi tallada (sobretot en mòbil) */
+.garden .g-spot--foulard .hotspot__label { bottom: auto; top: calc(100% + 10px); }
 
 /* ---------- Ronda 9: targetes amb l'objecte a dalt, tres per fila ---------- */
 .garden-intro__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); }
